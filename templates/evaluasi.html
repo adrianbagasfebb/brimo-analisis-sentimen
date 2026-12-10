@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi Model &amp; Simulasi - Analisis Sentimen BRImo{% endblock %}
+{% block page_heading %}Evaluasi Model Naïve Bayes &amp; Simulasi TF-IDF{% endblock %}
+{% block page_subtitle %}Pengujian Confusion Matrix (Accuracy, Precision, Recall, F1-Score) serta Simulasi Perhitungan Langsung{% endblock %}
+
+{% block content %}
+{% if evaluation %}
+<!-- Metrik Evaluasi Utama (Bab 2.5.2) -->
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-header"><span>Accuracy</span></div>
+    <div class="kpi-value" style="color:var(--bri-blue);">{{ "%.2f"|format(evaluation.accuracy * 100) }}%</div>
+    <div class="kpi-meta">(TP + TN) / Total Uji</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header"><span>Precision</span></div>
+    <div class="kpi-value" style="color:var(--pos-text);">{{ "%.2f"|format(evaluation.precision_score * 100) }}%</div>
+    <div class="kpi-meta">TP / (TP + FP)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header"><span>Recall</span></div>
+    <div class="kpi-value" style="color:var(--pos-text);">{{ "%.2f"|format(evaluation.recall_score * 100) }}%</div>
+    <div class="kpi-meta">TP / (TP + FN)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header"><span>F1-Score</span></div>
+    <div class="kpi-value" style="color:var(--bri-orange);">{{ "%.2f"|format(evaluation.f1_score * 100) }}%</div>
+    <div class="kpi-meta">2 &times; (Prec &times; Rec) / (Prec + Rec)</div>
+  </div>
+</section>
+
+<!-- Confusion Matrix + Dataset Split Info -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Confusion Matrix Pengujian Model</h2>
+        <p class="card-desc">Perbandingan label aktual dengan hasil prediksi algoritma Naïve Bayes pada {{ evaluation.jumlah_uji }} data uji</p>
+      </div>
+    </div>
+
+    <div class="cm-wrapper">
+      <div></div>
+      <div class="cm-axis-top">Prediksi: Positif</div>
+      <div class="cm-axis-top">Prediksi: Negatif</div>
+
+      <div class="cm-axis-left">Aktual:<br/>Positif</div>
+      <div class="cm-cell cm-tp">
+        <div class="cm-val">{{ evaluation.tp }}</div>
+        <div class="cm-label">True Positive (TP)</div>
+      </div>
+      <div class="cm-cell cm-fn">
+        <div class="cm-val">{{ evaluation.fn }}</div>
+        <div class="cm-label">False Negative (FN)</div>
+      </div>
+
+      <div class="cm-axis-left">Aktual:<br/>Negatif</div>
+      <div class="cm-cell cm-fp">
+        <div class="cm-val">{{ evaluation.fp }}</div>
+        <div class="cm-label">False Positive (FP)</div>
+      </div>
+      <div class="cm-cell cm-tn">
+        <div class="cm-val">{{ evaluation.tn }}</div>
+        <div class="cm-label">True Negative (TN)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Konfigurasi Dataset &amp; Ekstraksi Fitur</h2>
+        <p class="card-desc">Ringkasan pembagian data latih/uji dan dimensi pembobotan TF-IDF</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>Total Dataset Ulasan</strong></td>
+            <td>{{ evaluation.total_data }} ulasan</td>
+          </tr>
+          <tr>
+            <td><strong>Rasio Pembagian Data</strong></td>
+            <td>{{ (evaluation.rasio_latih * 100)|int }}% Latih : {{ (100 - evaluation.rasio_latih * 100)|int }}% Uji</td>
+          </tr>
+          <tr>
+            <td><strong>Jumlah Data Latih (Training)</strong></td>
+            <td>{{ evaluation.jumlah_latih }} ulasan</td>
+          </tr>
+          <tr>
+            <td><strong>Jumlah Data Uji (Testing)</strong></td>
+            <td>{{ evaluation.jumlah_uji }} ulasan</td>
+          </tr>
+          <tr>
+            <td><strong>Jumlah Fitur Kata Unik (TF-IDF)</strong></td>
+            <td>{{ evaluation.jumlah_fitur_tfidf }} kata dasar</td>
+          </tr>
+          <tr>
+            <td><strong>Algoritma Klasifikasi</strong></td>
+            <td>Multinomial Naïve Bayes (Laplace Smoothing &alpha; = 1.0)</td>
+          </tr>
+          <tr>
+            <td><strong>Terakhir Dievaluasi</strong></td>
+            <td>{{ evaluation.tanggal_evaluasi }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Top Words Positif vs Negatif -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Kata Kunci Dominan — Sentimen Positif</h2>
+        <p class="card-desc">Kata dengan skor probabilitas log-likelihood tertinggi untuk kelas Positif</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kata Dasar</th>
+            <th>Doc Freq (DF)</th>
+            <th>Nilai IDF</th>
+            <th>Skor Polaritas</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in evaluation.top_kata_positif %}
+          <tr>
+            <td><span class="token-chip">{{ w.kata }}</span></td>
+            <td>{{ w.df }}</td>
+            <td>{{ w.idf }}</td>
+            <td><span class="badge badge-positif">+{{ w.skor }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Kata Kunci Dominan — Sentimen Negatif</h2>
+        <p class="card-desc">Kata dengan skor probabilitas log-likelihood tertinggi untuk kelas Negatif</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kata Dasar</th>
+            <th>Doc Freq (DF)</th>
+            <th>Nilai IDF</th>
+            <th>Skor Polaritas</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in evaluation.top_kata_negatif %}
+          <tr>
+            <td><span class="token-chip">{{ w.kata }}</span></td>
+            <td>{{ w.df }}</td>
+            <td>{{ w.idf }}</td>
+            <td><span class="badge badge-negatif">-{{ w.skor }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Simulasi Uji Coba & Perhitungan TF-IDF + Naïve Bayes (Bab 3.5) -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Simulasi Uji Kalimat &amp; Perhitungan TF-IDF + Naïve Bayes</h2>
+      <p class="card-desc">Masukkan ulasan BRImo atau gunakan contoh sampel Bab 3.5.1 untuk melihat preprocessing, bobot TF-IDF, dan probabilitas Naïve Bayes secara real-time</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+    <input type="text" id="simInput" class="form-control" style="flex:1;min-width:260px;" value="Aplikasi mudah digunakan" placeholder="Tulis kalimat ulasan BRImo..." />
+    <button type="button" class="btn btn-primary" onclick="runSimulation()">Analisis Sekarang</button>
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center;">
+    <span style="font-size:12.5px;color:var(--text-light);font-weight:600;">Sampel Bab 3.5.1:</span>
+    <button type="button" class="btn btn-outline btn-sm" onclick="quickSimulate('Aplikasi mudah digunakan')">D1: &ldquo;Aplikasi mudah digunakan&rdquo;</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="quickSimulate('Aplikasi sering error')">D2: &ldquo;Aplikasi sering error&rdquo;</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="quickSimulate('Transfer BI Fast cepat banget dan fitur QRIS mantap')">Ulasan Positif Lain</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="quickSimulate('Aplikasi lemot banget setelah update dan login sering gagal')">Ulasan Negatif Lain</button>
+  </div>
+
+  <div id="simResultBox"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const initialSample = {{ sample_d1 | tojson }};
+
+  function quickSimulate(text) {
+    document.getElementById("simInput").value = text;
+    runSimulation();
+  }
+
+  async function runSimulation() {
+    const input = document.getElementById("simInput").value.trim();
+    if (!input) return;
+
+    const res = await fetch("{{ url_for('api_simulate') }}", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: input }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || "Gagal melakukan simulasi.");
+      return;
+    }
+    renderSimulationResult(data);
+  }
+
+  function renderSimulationResult(data) {
+    const box = document.getElementById("simResultBox");
+    const isPos = data.sentimen === "Positif";
+    const badgeCls = isPos ? "badge-positif" : "badge-negatif";
+    const prep = data.preprocessing;
+
+    let tokenRows = "";
+    if (data.token_details.length === 0) {
+      tokenRows = '<tr><td colspan="6" style="text-align:center;color:#64748b;">Tidak ada token tersisa setelah preprocessing.</td></tr>';
+    } else {
+      data.token_details.forEach((t) => {
+        const kecBadge = t.kecenderungan === "Positif"
+          ? '<span class="badge badge-positif">Positif</span>'
+          : (t.kecenderungan === "Negatif" ? '<span class="badge badge-negatif">Negatif</span>' : '<span class="badge badge-blue">OOV</span>');
+        tokenRows += `
+          <tr>
+            <td><span class="token-chip">${escapeHtml(t.kata)}</span></td>
+            <td>${t.ada_di_vocab ? t.df : "-"}</td>
+            <td>${t.ada_di_vocab ? t.idf : "-"}</td>
+            <td><strong>${t.ada_di_vocab ? t.tfidf : "0.0000"}</strong></td>
+            <td>${t.ada_di_vocab ? t.log_likelihood_pos : "-"} / ${t.ada_di_vocab ? t.log_likelihood_neg : "-"}</td>
+            <td>${kecBadge}</td>
+          </tr>
+        `;
+      });
+    }
+
+    box.innerHTML = `
+      <div style="border:1px solid var(--border-color);border-radius:12px;padding:18px;background:#f8fafc;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <div style="font-size:12px;color:#64748b;font-weight:600;">HASIL KLASIFIKASI NAÏVE BAYES</div>
+            <div style="font-size:18px;font-weight:800;margin-top:2px;">
+              Sentimen: <span class="badge ${badgeCls}" style="font-size:14px;padding:5px 12px;">${escapeHtml(data.sentimen)}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="padding:8px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13px;">
+              P(Positif | d): <strong>${data.prob_positif}%</strong>
+            </div>
+            <div style="padding:8px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;">
+              P(Negatif | d): <strong>${data.prob_negatif}%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div style="background:#fff;border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--bri-blue);margin-bottom:8px;">TAHAPAN TEXT PREPROCESSING (5 LANGKAH)</div>
+            <div style="font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+              <div><strong>1. Case Folding:</strong> <code>${escapeHtml(prep.case_folding || "-")}</code></div>
+              <div><strong>2. Tokenizing:</strong> <code>${escapeHtml((prep.tokenizing || []).join(", "))}</code></div>
+              <div><strong>3. Filtering:</strong> <code>${escapeHtml((prep.filtering || []).join(", "))}</code></div>
+              <div><strong>4. Normalisasi:</strong> <code>${escapeHtml((prep.normalisasi || []).join(", "))}</code></div>
+              <div><strong>5. Stemming:</strong> <code style="color:var(--bri-blue);font-weight:700;">${escapeHtml((prep.stemming || []).join(" "))}</code></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--bri-blue);margin-bottom:8px;">PROBABILITAS PRIOR KELAS</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">
+              Prior dihitung dari proporsi dokumen latih masing-masing kelas sebelum mengalikan likelihood kata TF-IDF:
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+              <div>Prior P(Positif): <strong>${data.prior_positif}%</strong></div>
+              <div>Prior P(Negatif): <strong>${data.prior_negatif}%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="background:#fff;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kata (Stemmed)</th>
+                <th>DF</th>
+                <th>IDF</th>
+                <th>Bobot TF-IDF</th>
+                <th>Log-Likelihood (Pos / Neg)</th>
+                <th>Kecenderungan</th>
+              </tr>
+            </thead>
+            <tbody>${tokenRows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderSimulationResult(initialSample);
+  });
+</script>
+{% endblock %}

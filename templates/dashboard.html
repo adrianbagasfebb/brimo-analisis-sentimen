@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Utama - Analisis Sentimen BRImo{% endblock %}
+{% block page_heading %}Dashboard Analisis Sentimen BRImo{% endblock %}
+{% block page_subtitle %}Ringkasan Persepsi Pengguna Google Play Store terhadap Aplikasi Mobile Banking BRImo{% endblock %}
+
+{% block content %}
+<!-- KPI Cards -->
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <span>Total Data Ulasan</span>
+      <span class="kpi-icon" style="background:var(--bri-blue-light);color:var(--bri-blue);">💬</span>
+    </div>
+    <div class="kpi-value">{{ stats.total_ulasan }}</div>
+    <div class="kpi-meta">Rata-rata rating: <strong>{{ stats.avg_rating }} / 5.0 ★</strong></div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <span>Sentimen Positif</span>
+      <span class="kpi-icon" style="background:var(--pos-bg);color:var(--pos-text);">👍</span>
+    </div>
+    <div class="kpi-value" style="color:var(--pos-text);">{{ stats.positif }}</div>
+    <div class="kpi-meta"><strong>{{ stats.persen_positif }}%</strong> dari {{ stats.terklasifikasi }} ulasan terklasifikasi</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <span>Sentimen Negatif</span>
+      <span class="kpi-icon" style="background:var(--neg-bg);color:var(--neg-text);">👎</span>
+    </div>
+    <div class="kpi-value" style="color:var(--neg-text);">{{ stats.negatif }}</div>
+    <div class="kpi-meta"><strong>{{ stats.persen_negatif }}%</strong> dari {{ stats.terklasifikasi }} ulasan terklasifikasi</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-header">
+      <span>Akurasi Naïve Bayes</span>
+      <span class="kpi-icon" style="background:var(--bri-orange-light);color:var(--bri-orange);">🎯</span>
+    </div>
+    <div class="kpi-value" style="color:var(--bri-blue);">
+      {% if evaluation %}{{ "%.2f"|format(evaluation.accuracy * 100) }}%{% else %}-{% endif %}
+    </div>
+    <div class="kpi-meta">
+      {% if evaluation %}
+        F1-Score: <strong>{{ "%.2f"|format(evaluation.f1_score * 100) }}%</strong> ({{ evaluation.jumlah_uji }} data uji)
+      {% else %}
+        Belum dievaluasi
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Charts Row 1 -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Distribusi Hasil Klasifikasi Sentimen</h2>
+        <p class="card-desc">Proporsi ulasan Positif dan Negatif berdasarkan algoritma Multinomial Naïve Bayes</p>
+      </div>
+      <a href="{{ url_for('ulasan') }}" class="btn btn-outline btn-sm">Lihat Semua Ulasan</a>
+    </div>
+    <div id="sentimentDonutChart"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Distribusi Sentimen per Rating Bintang</h2>
+        <p class="card-desc">Perbandingan skor rating Google Play (1–5) terhadap hasil klasifikasi sentimen</p>
+      </div>
+    </div>
+    <div id="ratingBarChart"></div>
+  </div>
+</section>
+
+<!-- Charts Row 2: Monthly Trend + Evaluation Summary -->
+<section class="grid-1-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Ringkasan Evaluasi Confusion Matrix</h2>
+        <p class="card-desc">Performa model pada data uji ({{ evaluation.jumlah_uji if evaluation else 0 }} ulasan)</p>
+      </div>
+      <a href="{{ url_for('evaluasi') }}" class="btn btn-primary btn-sm">Detail Evaluasi</a>
+    </div>
+
+    {% if evaluation %}
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;">
+            <span>Accuracy</span>
+            <span>{{ "%.2f"|format(evaluation.accuracy * 100) }}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill-blue" style="width:{{ evaluation.accuracy * 100 }}%"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;">
+            <span>Precision</span>
+            <span>{{ "%.2f"|format(evaluation.precision_score * 100) }}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill-pos" style="width:{{ evaluation.precision_score * 100 }}%"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;">
+            <span>Recall</span>
+            <span>{{ "%.2f"|format(evaluation.recall_score * 100) }}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill-pos" style="width:{{ evaluation.recall_score * 100 }}%"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;">
+            <span>F1-Score</span>
+            <span>{{ "%.2f"|format(evaluation.f1_score * 100) }}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill-blue" style="width:{{ evaluation.f1_score * 100 }}%"></div></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:12px;color:var(--text-muted);">
+          <span class="badge badge-positif">TP: {{ evaluation.tp }}</span>
+          <span class="badge badge-positif">TN: {{ evaluation.tn }}</span>
+          <span class="badge badge-negatif">FP: {{ evaluation.fp }}</span>
+          <span class="badge badge-negatif">FN: {{ evaluation.fn }}</span>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Tren Sentimen Ulasan</h2>
+        <p class="card-desc">Perkembangan jumlah ulasan Positif dan Negatif aplikasi BRImo berdasarkan tanggal ulasan</p>
+      </div>
+    </div>
+    <div id="monthlyTrendChart"></div>
+  </div>
+</section>
+
+<!-- CRISP-DM Methodology Workflow (Bab 1.7) -->
+<section class="card" style="margin-bottom:22px;">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Kerangka Kerja Penelitian CRISP-DM</h2>
+      <p class="card-desc">Enam tahapan pengolahan data ulasan BRImo sesuai metodologi penelitian (Bab 1.7)</p>
+    </div>
+  </div>
+  <div class="crisp-grid">
+    <div class="crisp-step">
+      <div class="crisp-num">1</div>
+      <div class="crisp-title">Business Understanding</div>
+      <div class="crisp-desc">Identifikasi masalah opini pengguna BRImo &amp; penetapan tujuan klasifikasi Positif/Negatif.</div>
+    </div>
+    <div class="crisp-step">
+      <div class="crisp-num">2</div>
+      <div class="crisp-title">Data Understanding</div>
+      <div class="crisp-desc">Pengumpulan &amp; pemeriksaan kualitas ulasan aplikasi BRImo dari Google Play Store.</div>
+    </div>
+    <div class="crisp-step">
+      <div class="crisp-num">3</div>
+      <div class="crisp-title">Data Preparation</div>
+      <div class="crisp-desc">Case folding, tokenizing, filtering, normalisasi, stemming, serta pembobotan TF-IDF.</div>
+    </div>
+    <div class="crisp-step">
+      <div class="crisp-num">4</div>
+      <div class="crisp-title">Modeling</div>
+      <div class="crisp-desc">Pembagian data latih &amp; uji serta pembangunan model klasifikasi Multinomial Naïve Bayes.</div>
+    </div>
+    <div class="crisp-step">
+      <div class="crisp-num">5</div>
+      <div class="crisp-title">Evaluation</div>
+      <div class="crisp-desc">Pengujian model dengan Confusion Matrix (Accuracy, Precision, Recall, F1-Score).</div>
+    </div>
+    <div class="crisp-step">
+      <div class="crisp-num">6</div>
+      <div class="crisp-title">Deployment</div>
+      <div class="crisp-desc">Penyajian hasil analisis &amp; visualisasi distribusi sentimen melalui website interaktif.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Reviews Preview -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Ulasan Terbaru &amp; Hasil Klasifikasi</h2>
+      <p class="card-desc">Cuplikan ulasan pengguna BRImo beserta hasil prediksi algoritma Naïve Bayes</p>
+    </div>
+    <a href="{{ url_for('ulasan') }}" class="btn btn-outline btn-sm">Buka Data Ulasan Lengkap →</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pengguna</th>
+          <th>Ulasan</th>
+          <th>Rating</th>
+          <th>Tanggal</th>
+          <th>Sentimen</th>
+          <th>Keyakinan Model</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recent_reviews %}
+        <tr>
+          <td><strong>{{ r.nama_pengguna }}</strong></td>
+          <td style="max-width:440px;">{{ r.isi_ulasan }}</td>
+          <td><span class="stars">{{ "★" * r.rating }}{{ "☆" * (5 - r.rating) }}</span></td>
+          <td style="white-space:nowrap;">{{ r.tanggal_ulasan }}</td>
+          <td>
+            {% if r.sentimen == 'Positif' %}
+              <span class="badge badge-positif">Positif</span>
+            {% else %}
+              <span class="badge badge-negatif">Negatif</span>
+            {% endif %}
+          </td>
+          <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">
+            {% if r.sentimen == 'Positif' %}
+              {{ "%.1f"|format((r.prob_positif or 0) * 100) }}%
+            {% else %}
+              {{ "%.1f"|format((r.prob_negatif or 0) * 100) }}%
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    renderSentimentDonut("sentimentDonutChart", {{ stats.positif }}, {{ stats.negatif }});
+    renderRatingBarChart("ratingBarChart", {{ stats.rating_dist | tojson }});
+    renderMonthlyTrendChart("monthlyTrendChart", {{ stats.monthly_trend | tojson }});
+  });
+</script>
+{% endblock %}

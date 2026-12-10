@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin - Analisis Sentimen BRImo{% endblock %}
+{% block page_heading %}Dashboard Admin &amp; Pengolahan Data{% endblock %}
+{% block page_subtitle %}Kelola Dataset Ulasan BRImo, Upload CSV, dan Jalankan Pipeline Naïve Bayes (Bab 3.4.3){% endblock %}
+
+{% block content %}
+<!-- Top Summary & Pipeline Runner -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Jalankan Pipeline Analisis Sentimen</h2>
+        <p class="card-desc">Preprocessing (5 Tahap) &rarr; Pembobotan TF-IDF &rarr; Klasifikasi Naïve Bayes &rarr; Confusion Matrix</p>
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('admin_run_analysis') }}" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <label class="form-label" for="train_ratio">Rasio Data Latih : Data Uji</label>
+        <select name="train_ratio" id="train_ratio" class="form-select">
+          <option value="0.8" {% if evaluation and evaluation.rasio_latih == 0.8 %}selected{% endif %}>80% Data Latih : 20% Data Uji (Rekomendasi)</option>
+          <option value="0.7" {% if evaluation and evaluation.rasio_latih == 0.7 %}selected{% endif %}>70% Data Latih : 30% Data Uji</option>
+          <option value="0.9" {% if evaluation and evaluation.rasio_latih == 0.9 %}selected{% endif %}>90% Data Latih : 10% Data Uji</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-accent">
+        ▶ Jalankan Analisis Naïve Bayes
+      </button>
+    </form>
+    {% if evaluation %}
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;">
+        <span class="badge badge-blue">Akurasi: {{ "%.2f"|format(evaluation.accuracy * 100) }}%</span>
+        <span class="badge badge-positif">Precision: {{ "%.2f"|format(evaluation.precision_score * 100) }}%</span>
+        <span class="badge badge-positif">Recall: {{ "%.2f"|format(evaluation.recall_score * 100) }}%</span>
+        <span class="badge badge-orange">F1-Score: {{ "%.2f"|format(evaluation.f1_score * 100) }}%</span>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Manajemen Dataset Ulasan</h2>
+        <p class="card-desc">Total: <strong>{{ stats.total_ulasan }}</strong> ulasan ({{ stats.positif }} Positif, {{ stats.negatif }} Negatif)</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" onclick="openModal('addModal')">+ Tambah Ulasan</button>
+      <button type="button" class="btn btn-outline" onclick="openModal('uploadModal')">📤 Import File CSV</button>
+      <a href="{{ url_for('admin_export_csv') }}" class="btn btn-outline">⬇ Export Hasil CSV</a>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--text-light);">
+      Format CSV import mendukung kolom: <code>isi_ulasan</code>, <code>rating</code> (1-5), <code>tanggal_ulasan</code> (YYYY-MM-DD), <code>nama_pengguna</code>, <code>label_aktual</code> (Positif/Negatif).
+    </div>
+  </div>
+</section>
+
+<!-- Data Table CRUD -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Kelola Data Ulasan &amp; Hasil Klasifikasi</h2>
+      <p class="card-desc">Tambah, ubah, hapus, atau periksa hasil prediksi Naïve Bayes pada tabel <code>Ulasan</code> &amp; <code>Hasil_Analisis</code></p>
+    </div>
+  </div>
+
+  <form method="get" action="{{ url_for('admin_dashboard') }}" class="filter-bar">
+    <div class="search-box">
+      <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Cari isi ulasan atau pengguna..." />
+    </div>
+    <div class="select-box">
+      <select name="sentimen" class="form-select">
+        <option value="">Semua Sentimen</option>
+        <option value="Positif" {% if sentimen == 'Positif' %}selected{% endif %}>Positif</option>
+        <option value="Negatif" {% if sentimen == 'Negatif' %}selected{% endif %}>Negatif</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Cari</button>
+    {% if search or sentimen %}
+      <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline">Reset</a>
+    {% endif %}
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Pengguna</th>
+          <th>Isi Ulasan</th>
+          <th>Rating</th>
+          <th>Label Aktual</th>
+          <th>Prediksi Naïve Bayes</th>
+          <th>Tanggal</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reviews %}
+        <tr>
+          <td>#{{ r.id_ulasan }}</td>
+          <td><strong>{{ r.nama_pengguna }}</strong></td>
+          <td style="max-width:340px;">{{ r.isi_ulasan }}</td>
+          <td><span class="stars">{{ r.rating }} ★</span></td>
+          <td>
+            {% if r.label_aktual == 'Positif' %}
+              <span class="badge badge-positif">Positif</span>
+            {% else %}
+              <span class="badge badge-negatif">Negatif</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if r.sentimen == 'Positif' %}
+              <span class="badge badge-positif">Positif ({{ "%.0f"|format((r.prob_positif or 0) * 100) }}%)</span>
+            {% elif r.sentimen == 'Negatif' %}
+              <span class="badge badge-negatif">Negatif ({{ "%.0f"|format((r.prob_negatif or 0) * 100) }}%)</span>
+            {% else %}
+              <span class="badge badge-blue">Belum</span>
+            {% endif %}
+          </td>
+          <td style="white-space:nowrap;">{{ r.tanggal_ulasan }}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick='openEditModal({{ r | tojson }})'>Edit</button>
+            <form method="post" action="{{ url_for('admin_delete_ulasan', id_ulasan=r.id_ulasan) }}" style="display:inline;" onsubmit="return confirm('Hapus ulasan #{{ r.id_ulasan }} ini?');">
+              <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <span>Halaman <strong>{{ page }}</strong> dari <strong>{{ total_pages }}</strong> ({{ total_filtered }} data)</span>
+    <div class="page-links">
+      {% if page > 1 %}
+        <a href="{{ url_for('admin_dashboard', page=page-1, q=search, sentimen=sentimen) }}" class="page-btn">← Sebelumnya</a>
+      {% endif %}
+      {% for p in range(1, total_pages + 1) %}
+        {% if p == page or (p >= page - 2 and p <= page + 2) %}
+          <a href="{{ url_for('admin_dashboard', page=p, q=search, sentimen=sentimen) }}" class="page-btn {% if p == page %}active{% endif %}">{{ p }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if page < total_pages %}
+        <a href="{{ url_for('admin_dashboard', page=page+1, q=search, sentimen=sentimen) }}" class="page-btn">Berikutnya →</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Modal Tambah Ulasan -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="card-title">Tambah Data Ulasan BRImo</h3>
+      <button type="button" class="modal-close" onclick="closeModal('addModal')">&times;</button>
+    </div>
+    <form method="post" action="{{ url_for('admin_add_ulasan') }}">
+      <div class="form-group">
+        <label class="form-label">Nama Pengguna</label>
+        <input type="text" name="nama_pengguna" class="form-control" value="Pengguna Google Play" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Isi Ulasan</label>
+        <textarea name="isi_ulasan" rows="3" class="form-control" placeholder="Masukkan komentar ulasan aplikasi BRImo..." required></textarea>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="form-group">
+          <label class="form-label">Rating Bintang</label>
+          <select name="rating" class="form-select">
+            <option value="5">5 ★</option>
+            <option value="4">4 ★</option>
+            <option value="3">3 ★</option>
+            <option value="2">2 ★</option>
+            <option value="1">1 ★</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Label Aktual (Acuan Evaluasi)</label>
+          <select name="label_aktual" class="form-select">
+            <option value="">Otomatis dari Rating</option>
+            <option value="Positif">Positif</option>
+            <option value="Negatif">Negatif</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tanggal Ulasan</label>
+        <input type="date" name="tanggal_ulasan" class="form-control" value="{{ today }}" required />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('addModal')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan &amp; Analisis</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Edit Ulasan -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="card-title">Edit Data Ulasan</h3>
+      <button type="button" class="modal-close" onclick="closeModal('editModal')">&times;</button>
+    </div>
+    <form method="post" id="editForm">
+      <div class="form-group">
+        <label class="form-label">Nama Pengguna</label>
+        <input type="text" name="nama_pengguna" id="editNama" class="form-control" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Isi Ulasan</label>
+        <textarea name="isi_ulasan" id="editIsi" rows="3" class="form-control" required></textarea>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="form-group">
+          <label class="form-label">Rating Bintang</label>
+          <select name="rating" id="editRating" class="form-select">
+            <option value="5">5 ★</option>
+            <option value="4">4 ★</option>
+            <option value="3">3 ★</option>
+            <option value="2">2 ★</option>
+            <option value="1">1 ★</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Label Aktual</label>
+          <select name="label_aktual" id="editLabel" class="form-select">
+            <option value="Positif">Positif</option>
+            <option value="Negatif">Negatif</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tanggal Ulasan</label>
+        <input type="date" name="tanggal_ulasan" id="editTanggal" class="form-control" required />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('editModal')">Batal</button>
+        <button type="submit" class="btn btn-primary">Perbarui Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Upload CSV -->
+<div class="modal-backdrop" id="uploadModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="card-title">Import Dataset Ulasan BRImo (CSV)</h3>
+      <button type="button" class="modal-close" onclick="closeModal('uploadModal')">&times;</button>
+    </div>
+    <form method="post" action="{{ url_for('admin_upload_csv') }}" enctype="multipart/form-data">
+      <div class="form-group">
+        <label class="form-label">Pilih File CSV</label>
+        <input type="file" name="csv_file" accept=".csv" class="form-control" required />
+      </div>
+      <p style="font-size:12.5px;color:var(--text-light);margin-bottom:16px;">
+        Pastikan file CSV memiliki minimal kolom <code>isi_ulasan</code> (atau <code>content</code> / <code>review</code>).
+        Kolom opsional: <code>rating</code>, <code>tanggal_ulasan</code>, <code>nama_pengguna</code>, <code>label_aktual</code>.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('uploadModal')">Batal</button>
+        <button type="submit" class="btn btn-primary">Upload &amp; Jalankan Analisis</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function openEditModal(row) {
+    document.getElementById("editForm").action = "/admin/ulasan/edit/" + row.id_ulasan;
+    document.getElementById("editNama").value = row.nama_pengguna || "Pengguna Google Play";
+    document.getElementById("editIsi").value = row.isi_ulasan || "";
+    document.getElementById("editRating").value = row.rating || 5;
+    document.getElementById("editLabel").value = row.label_aktual || "Positif";
+    document.getElementById("editTanggal").value = row.tanggal_ulasan || "";
+    openModal("editModal");
+  }
+</script>
+{% endblock %}

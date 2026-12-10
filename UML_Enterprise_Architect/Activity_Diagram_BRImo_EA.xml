@@ -1,0 +1,950 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmi:XMI xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
+  <xmi:Documentation exporter="Enterprise Architect" exporterVersion="6.5"/>
+  <uml:Model xmi:type="uml:Model" name="EA_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="EAPK_73E784A8_481D_5AD3_A0BE_F8335B398244" name="Activity Diagram Website BRImo" visibility="public">
+      <packagedElement xmi:type="uml:Package" xmi:id="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" name="01_Activity_Diagram_Login_Admin" visibility="public">
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_59A272AE_9DF4_529C_80AB_6FAEC82562F4" name="Activity Diagram Login Admin" visibility="public" isReadOnly="false" isSingleExecution="false">
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" name="Admin" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" name="Sistem Website" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_94CC4D83_88AB_58D7_B49D_B297DE819781" name="Database" visibility="public" isDimension="false" isExternal="false"/>
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_5E73606D_07A1_58CD_A4F2_0A6ACCC57C27" name="Mulai" visibility="public" inPartition="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_A5D75648_F1FB_5962_AC82_A216388E9048" name="Membuka halaman Login (/login)" visibility="public" inPartition="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_F62BDB5F_8404_574C_9EA8_3B34F460C489" name="Menampilkan form login (username &amp; password)" visibility="public" inPartition="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A" name="Mengisi username &amp; password lalu klik Masuk ke Sistem" visibility="public" inPartition="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_F87D8671_1FE6_5C83_A0FF_D373E4D48B55" name="Validasi akun pada tabel Admin (check_password_hash)" visibility="public" inPartition="EAID_94CC4D83_88AB_58D7_B49D_B297DE819781" kind="CallBehavior"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_9AE40991_823F_560C_8833_13F506417F4F" name="Valid?" visibility="public" inPartition="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_4F87D9AE_267A_5D99_874F_7422C4D6D10D" name="Tampilkan pesan username/password salah" visibility="public" inPartition="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_E37AF8C2_AF2F_5967_ABF4_EFF6EA346925" name="Simpan session &amp; redirect ke Dashboard Admin (/admin)" visibility="public" inPartition="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" kind="CallBehavior"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_55C95802_62F3_5EAA_946F_04AFC4383DD9" name="Selesai" visibility="public" inPartition="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_77589A27_6E75_55C0_84F8_AE0EC62A6E45" visibility="public" source="EAID_5E73606D_07A1_58CD_A4F2_0A6ACCC57C27" target="EAID_A5D75648_F1FB_5962_AC82_A216388E9048"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_784FF6EE_D386_5985_AD4E_33FB0607A041" visibility="public" source="EAID_A5D75648_F1FB_5962_AC82_A216388E9048" target="EAID_F62BDB5F_8404_574C_9EA8_3B34F460C489"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_5CF97267_1353_52FB_9301_ACAE803CEA77" visibility="public" source="EAID_F62BDB5F_8404_574C_9EA8_3B34F460C489" target="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_FFE96560_E7F1_5A48_A5A5_A4850C3FE3E8" visibility="public" source="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A" target="EAID_F87D8671_1FE6_5C83_A0FF_D373E4D48B55"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_81E09C08_04D7_5BA6_ABD6_DF2145986FA7" visibility="public" source="EAID_F87D8671_1FE6_5C83_A0FF_D373E4D48B55" target="EAID_9AE40991_823F_560C_8833_13F506417F4F"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_3508CC65_7EC3_5395_B620_06E7411BFACC" visibility="public" source="EAID_9AE40991_823F_560C_8833_13F506417F4F" target="EAID_4F87D9AE_267A_5D99_874F_7422C4D6D10D">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_CB4DBE54_85D4_5598_A2CD_5CEAC9CDD27B" body="[Tidak]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_8C84A649_E3F4_5361_B6EF_5DC080FF6B87" visibility="public" source="EAID_4F87D9AE_267A_5D99_874F_7422C4D6D10D" target="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_0A7A2B21_73DF_5158_AEBB_63AF8A7B9294" visibility="public" source="EAID_9AE40991_823F_560C_8833_13F506417F4F" target="EAID_E37AF8C2_AF2F_5967_ABF4_EFF6EA346925">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_59827290_381C_5506_B3B7_5755594F9F63" body="[Ya]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_A5B5B087_C489_524D_9AA7_69FA43282FE1" visibility="public" source="EAID_E37AF8C2_AF2F_5967_ABF4_EFF6EA346925" target="EAID_55C95802_62F3_5EAA_946F_04AFC4383DD9"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" name="02_Activity_Diagram_Pengolahan_Analisis" visibility="public">
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_626AA202_00FA_5735_9C53_68AD8B3A3E0A" name="Activity Diagram Pengolahan Data dan Analisis Sentimen" visibility="public" isReadOnly="false" isSingleExecution="false">
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" name="Admin" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" name="Sistem (ProsesAnalisis)" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" name="Database" visibility="public" isDimension="false" isExternal="false"/>
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_7095192B_C6D2_5874_ADC1_CED354D20CEF" name="Mulai" visibility="public" inPartition="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_5B030B0F_A11D_527B_A362_546E6904A765" name="Tambah / Edit / Hapus / Import CSV Ulasan (/admin)" visibility="public" inPartition="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_E06CB9A7_6CC0_588D_BDEB_25BF7070A55E" name="Menyimpan perubahan ke tabel Ulasan" visibility="public" inPartition="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_5BCF5C46_0281_59A4_8059_0886F28504F5" name="Pilih rasio (70/80/90%) &amp; klik Jalankan Analisis Naïve Bayes" visibility="public" inPartition="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_9D81CB43_2132_54DB_B048_1389CD642119" name="Mengambil seluruh data dari tabel Ulasan" visibility="public" inPartition="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_F55130EF_94A8_512D_8941_8395699846BD" name="Text Preprocessing 5 Tahap (Case Folding - Stemming)" visibility="public" inPartition="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_4469A3C0_B8CA_55CC_97F7_B3C1B8BDA669" name="Stratified Split &amp; Pembobotan TF-IDF" visibility="public" inPartition="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_64792DBB_46DF_56A0_A16C_BB86267EEAD8" name="Multinomial Naïve Bayes &amp; Evaluasi Confusion Matrix" visibility="public" inPartition="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_8E894F5F_32E2_5C45_9502_0CDDEC96BEFF" name="Simpan ke Hasil_Analisis &amp; Evaluasi_Model" visibility="public" inPartition="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_A9587376_F2EA_53E7_8075_59C4D7DF5AEB" name="Tampilkan metrik, tabel hasil &amp; opsi Export CSV (/admin)" visibility="public" inPartition="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" kind="CallBehavior"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_9D1A2E64_5B9A_5A26_B30B_C3D5FE2CA142" name="Selesai" visibility="public" inPartition="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_97BF02D4_6AEB_534B_A6BF_48F0077EA2EB" visibility="public" source="EAID_7095192B_C6D2_5874_ADC1_CED354D20CEF" target="EAID_5B030B0F_A11D_527B_A362_546E6904A765"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_D8BC877E_5553_5682_8DBB_299653ED18EF" visibility="public" source="EAID_5B030B0F_A11D_527B_A362_546E6904A765" target="EAID_E06CB9A7_6CC0_588D_BDEB_25BF7070A55E"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_F2441330_AF97_5517_97F9_FFC744CD3B6D" visibility="public" source="EAID_E06CB9A7_6CC0_588D_BDEB_25BF7070A55E" target="EAID_5BCF5C46_0281_59A4_8059_0886F28504F5"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_01192989_16A6_51F0_A6F1_A114A42B3192" visibility="public" source="EAID_5BCF5C46_0281_59A4_8059_0886F28504F5" target="EAID_9D81CB43_2132_54DB_B048_1389CD642119"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_A9F42358_4725_5C33_9F0F_C25C2F746696" visibility="public" source="EAID_9D81CB43_2132_54DB_B048_1389CD642119" target="EAID_F55130EF_94A8_512D_8941_8395699846BD"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_F87DD560_0A38_500D_818B_8DA00C0124D0" visibility="public" source="EAID_F55130EF_94A8_512D_8941_8395699846BD" target="EAID_4469A3C0_B8CA_55CC_97F7_B3C1B8BDA669"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_BDC9BA8E_FDFE_51EA_B99C_B3DBB9164040" visibility="public" source="EAID_4469A3C0_B8CA_55CC_97F7_B3C1B8BDA669" target="EAID_64792DBB_46DF_56A0_A16C_BB86267EEAD8"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_B541A9C5_7C90_5E36_A443_429F8686B272" visibility="public" source="EAID_64792DBB_46DF_56A0_A16C_BB86267EEAD8" target="EAID_8E894F5F_32E2_5C45_9502_0CDDEC96BEFF"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_CDA4A056_0C19_5B8A_A1B6_4651785653C0" visibility="public" source="EAID_8E894F5F_32E2_5C45_9502_0CDDEC96BEFF" target="EAID_A9587376_F2EA_53E7_8075_59C4D7DF5AEB"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_12C95244_BE82_5779_9D36_1D6EFEC0896A" visibility="public" source="EAID_A9587376_F2EA_53E7_8075_59C4D7DF5AEB" target="EAID_9D1A2E64_5B9A_5A26_B30B_C3D5FE2CA142"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" name="03_Activity_Diagram_Dashboard_Pengunjung" visibility="public">
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_9662C61C_87F6_503C_9635_D4F480A3AB9F" name="Activity Diagram Pengunjung Melihat Dashboard dan Evaluasi" visibility="public" isReadOnly="false" isSingleExecution="false">
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60" name="Pengunjung" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" name="Sistem Website" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_78E30815_DB33_5922_800A_A8339DA8B0A1" name="Database" visibility="public" isDimension="false" isExternal="false"/>
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_380FB497_D214_5B0A_A752_F11C957296EC" name="Mulai" visibility="public" inPartition="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_D3928735_3742_55CC_8E5B_E8E8AC185555" name="Mengakses halaman Dashboard Utama (/)" visibility="public" inPartition="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_E536809C_4B0E_58CC_B770_04D0083C46EE" name="Mengambil data Ulasan, Hasil_Analisis &amp; Evaluasi_Model" visibility="public" inPartition="EAID_78E30815_DB33_5922_800A_A8339DA8B0A1" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_475A8FC9_7B6C_52D3_9896_4AF92E304D91" name="Tampilkan KPI, grafik sentimen, tren bulanan &amp; CRISP-DM" visibility="public" inPartition="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" kind="CallBehavior"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1" name="Pilih Menu?" visibility="public" inPartition="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_E81AAB2D_BB3B_5B3A_931B_90149CCE369E" name="Halaman /ulasan: filter &amp; modal Detail Proses 5 tahap" visibility="public" inPartition="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_745AD7D6_C20E_5E12_BFC3_E8BFA316DF39" name="Halaman /evaluasi: Confusion Matrix &amp; simulasi /api/simulate" visibility="public" inPartition="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" kind="CallBehavior"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_29221CC2_3EFB_5D35_BA96_3D0B040DBEA5" name="Selesai" visibility="public" inPartition="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_037748F1_444E_5063_97F9_3743C8598B18" visibility="public" source="EAID_380FB497_D214_5B0A_A752_F11C957296EC" target="EAID_D3928735_3742_55CC_8E5B_E8E8AC185555"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_6A45B489_CC1A_59A9_A5AF_5E374CC03310" visibility="public" source="EAID_D3928735_3742_55CC_8E5B_E8E8AC185555" target="EAID_E536809C_4B0E_58CC_B770_04D0083C46EE"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_57FF77EC_5D2E_5A58_B643_A14596897226" visibility="public" source="EAID_E536809C_4B0E_58CC_B770_04D0083C46EE" target="EAID_475A8FC9_7B6C_52D3_9896_4AF92E304D91"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_AFCFC4A2_8D9E_520F_B468_280A4C1CD5C7" visibility="public" source="EAID_475A8FC9_7B6C_52D3_9896_4AF92E304D91" target="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_5FFB16FE_A559_5E40_9EF8_010BC5271B71" visibility="public" source="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1" target="EAID_E81AAB2D_BB3B_5B3A_931B_90149CCE369E">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_0976C4D3_5FAF_53A9_B499_34EECA95F82B" body="[Data Ulasan]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_16FC432B_E8FD_5690_A84D_365D99E340B0" visibility="public" source="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1" target="EAID_745AD7D6_C20E_5E12_BFC3_E8BFA316DF39">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_35E674CA_712E_56AF_B701_9F32DE1E92B9" body="[Evaluasi &amp; Simulasi]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_12E50823_32AF_577A_A3E4_3D3A2404B817" visibility="public" source="EAID_E81AAB2D_BB3B_5B3A_931B_90149CCE369E" target="EAID_29221CC2_3EFB_5D35_BA96_3D0B040DBEA5"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_CCE7511C_687B_5821_ACAC_C38DE2B4CB87" visibility="public" source="EAID_745AD7D6_C20E_5E12_BFC3_E8BFA316DF39" target="EAID_29221CC2_3EFB_5D35_BA96_3D0B040DBEA5"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" name="04_Activity_Diagram_Lengkap_Login_sampai_Logout" visibility="public">
+        <packagedElement xmi:type="uml:Activity" xmi:id="EAID_C66FCC2B_88E3_5E3C_AAD6_903BDEA0DED6" name="Activity Diagram Lengkap Website (Login sampai Logout)" visibility="public" isReadOnly="false" isSingleExecution="false">
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" name="Admin" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" name="Sistem Website" visibility="public" isDimension="false" isExternal="false"/>
+          <group xmi:type="uml:ActivityPartition" xmi:id="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" name="Database" visibility="public" isDimension="false" isExternal="false"/>
+          <node xmi:type="uml:InitialNode" xmi:id="EAID_2BA398A2_AF02_5837_87E0_8A814019B7CE" name="Mulai" visibility="public" inPartition="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_0769ADE2_A701_5FBC_A10B_22247A3726EB" name="Buka /login (atau redirect dari /admin jika belum login)" visibility="public" inPartition="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_A6623430_392E_5B65_B02F_209A51AD6A8B" name="Menampilkan form login (username &amp; password)" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_1790C83A_406A_5148_9CEA_7D367E815424" name="Isi username &amp; password lalu klik Masuk ke Sistem" visibility="public" inPartition="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_2CC7EC89_9C16_586D_B995_AF60CDDCA112" name="Validasi akun pada tabel Admin (check_password_hash)" visibility="public" inPartition="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" kind="CallBehavior"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_09889FF1_527F_5927_96BD_F62C307BD850" name="Valid?" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_B490ECB1_A005_5CA5_BD7D_60F326E5A8D7" name="Tampilkan pesan username/password salah" visibility="public" inPartition="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_67A7A34F_92B6_5D73_BEF6_56812B888C99" name="Buat session admin_id &amp; buka Dashboard Admin (/admin)" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" kind="CallBehavior"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9" name="Pilih Fitur?" visibility="public" inPartition="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_03CC8C62_264E_5AB7_8D54_7C7069AD8B15" name="Tambah / Edit / Hapus / Import CSV (/admin/ulasan/*)" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_A70134FE_69E0_5DAB_BD1D_0C5CC7749050" name="Simpan ke Ulasan &amp; otomatis update Hasil_Analisis" visibility="public" inPartition="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_8B91D5B7_20C4_57FA_A0DE_C1AC0E831A4C" name="Rasio 70/80/90%: Preprocessing, TF-IDF, Naïve Bayes &amp; CM" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_99A457DF_A2CD_581C_82E8_A81201A31A9D" name="Simpan ke Hasil_Analisis &amp; Evaluasi_Model" visibility="public" inPartition="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_FBA3C431_39D4_5BF0_A1C0_2D91F3F29FF3" name="Filter /admin atau unduh hasil CSV (/admin/export/csv)" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" kind="CallBehavior"/>
+          <node xmi:type="uml:DecisionNode" xmi:id="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512" name="Logout?" visibility="public" inPartition="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_FAF1A70C_ACE8_551C_B97B_E4D5A116665D" name="Klik menu Keluar (/logout)" visibility="public" inPartition="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" kind="CallBehavior"/>
+          <node xmi:type="uml:Action" xmi:id="EAID_DD9570C2_2C31_5379_B8AB_4D5CE73FFB3B" name="Jalankan session.clear() &amp; redirect ke Dashboard (/)" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" kind="CallBehavior"/>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="EAID_682CD473_88CD_5EF1_BA9A_0B2ACBBF7529" name="Selesai" visibility="public" inPartition="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_7D4141B6_BD5B_5F46_A659_8EEA7159437A" visibility="public" source="EAID_2BA398A2_AF02_5837_87E0_8A814019B7CE" target="EAID_0769ADE2_A701_5FBC_A10B_22247A3726EB"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_B133493F_DA4F_5645_96E7_48744ABFD7A1" visibility="public" source="EAID_0769ADE2_A701_5FBC_A10B_22247A3726EB" target="EAID_A6623430_392E_5B65_B02F_209A51AD6A8B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_24F9D408_1598_59C4_93E4_0ED0C7B4A2B9" visibility="public" source="EAID_A6623430_392E_5B65_B02F_209A51AD6A8B" target="EAID_1790C83A_406A_5148_9CEA_7D367E815424"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_A530005F_4CEA_5D60_898F_36E6E5882E63" visibility="public" source="EAID_1790C83A_406A_5148_9CEA_7D367E815424" target="EAID_2CC7EC89_9C16_586D_B995_AF60CDDCA112"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_8CE1CD54_757A_5135_9657_CE9E5425FAD8" visibility="public" source="EAID_2CC7EC89_9C16_586D_B995_AF60CDDCA112" target="EAID_09889FF1_527F_5927_96BD_F62C307BD850"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_B5CD8903_F5E8_598D_B2A2_D3C8F5BF7638" visibility="public" source="EAID_09889FF1_527F_5927_96BD_F62C307BD850" target="EAID_B490ECB1_A005_5CA5_BD7D_60F326E5A8D7">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_3972A4D3_B516_5FF0_8334_C21A3D4CC630" body="[Tidak]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_8666C9BB_83B3_5107_B497_EF158ACB34CE" visibility="public" source="EAID_B490ECB1_A005_5CA5_BD7D_60F326E5A8D7" target="EAID_1790C83A_406A_5148_9CEA_7D367E815424"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_8E268615_7DD5_5187_AB07_482DF8607639" visibility="public" source="EAID_09889FF1_527F_5927_96BD_F62C307BD850" target="EAID_67A7A34F_92B6_5D73_BEF6_56812B888C99">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_A78B20E9_0C01_5438_9906_3D99367F56AA" body="[Ya]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_5EDA4F0C_EFE2_504C_84EB_DF60E5FFB34C" visibility="public" source="EAID_67A7A34F_92B6_5D73_BEF6_56812B888C99" target="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_0926468A_6F5F_5AAF_AA86_C37AFE496895" visibility="public" source="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9" target="EAID_03CC8C62_264E_5AB7_8D54_7C7069AD8B15">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_C391ACDA_3BAB_5740_A666_44CD427E0B20" body="[CRUD / Import CSV]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_DC7F318C_DB71_5B9D_B42B_D353639CB3F0" visibility="public" source="EAID_03CC8C62_264E_5AB7_8D54_7C7069AD8B15" target="EAID_A70134FE_69E0_5DAB_BD1D_0C5CC7749050"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_400DD315_0C49_5FDA_A05A_F78B07A185C4" visibility="public" source="EAID_A70134FE_69E0_5DAB_BD1D_0C5CC7749050" target="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_AF8422E7_DBEF_5C1F_BF32_6382A41F2470" visibility="public" source="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9" target="EAID_8B91D5B7_20C4_57FA_A0DE_C1AC0E831A4C">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_018217BC_FF71_5499_A8E4_7B9332CE22B2" body="[Jalankan Analisis]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_F1455AB4_20A8_5F48_9F88_9B06FED617CA" visibility="public" source="EAID_8B91D5B7_20C4_57FA_A0DE_C1AC0E831A4C" target="EAID_99A457DF_A2CD_581C_82E8_A81201A31A9D"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_A82A88F7_C136_5473_AAB3_3088CDD5CF01" visibility="public" source="EAID_99A457DF_A2CD_581C_82E8_A81201A31A9D" target="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_05495B64_0F83_58A7_822E_1C9292BF99CD" visibility="public" source="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9" target="EAID_FBA3C431_39D4_5BF0_A1C0_2D91F3F29FF3">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_7BD5FD29_A4E1_5EA2_A00F_B07F417132FB" body="[Filter / Export CSV]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_8AE215A4_E513_5AFE_A4CA_1C223EC77432" visibility="public" source="EAID_FBA3C431_39D4_5BF0_A1C0_2D91F3F29FF3" target="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_2F6EC59B_B859_55C7_BE97_F789975AE10F" visibility="public" source="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512" target="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_3E92D35F_CB3E_51C6_85F3_689213730165" body="[Tidak]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_183710CD_6FC0_545E_A313_30927A3FE033" visibility="public" source="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512" target="EAID_FAF1A70C_ACE8_551C_B97B_E4D5A116665D">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="EAID_7F2FE5EA_AFE1_52EB_BF45_24623EC94880" body="[Ya]"/>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_B62FDF82_C509_554F_89E8_B099C12AAD8F" visibility="public" source="EAID_FAF1A70C_ACE8_551C_B97B_E4D5A116665D" target="EAID_DD9570C2_2C31_5379_B8AB_4D5CE73FFB3B"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="EAID_FF3BEA66_D8AE_5083_B022_61F6C5AF2DB4" visibility="public" source="EAID_DD9570C2_2C31_5379_B8AB_4D5CE73FFB3B" target="EAID_682CD473_88CD_5EF1_BA9A_0B2ACBBF7529"/>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <elements>
+      <element xmi:idref="EAPK_73E784A8_481D_5AD3_A0BE_F8335B398244" xmi:type="uml:Package" name="Activity Diagram Website BRImo" scope="public"/>
+      <element xmi:idref="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" xmi:type="uml:Package" name="01_Activity_Diagram_Login_Admin" scope="public">
+        <model package="EAPK_73E784A8_481D_5AD3_A0BE_F8335B398244" ea_localid="11" ea_eleType="package"/>
+      </element>
+      <element xmi:idref="EAID_59A272AE_9DF4_529C_80AB_6FAEC82562F4" xmi:type="uml:Activity" name="Activity Diagram Login Admin" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" ea_localid="12" ea_eleType="element"/>
+        <properties ea_type="Activity"/>
+      </element>
+      <element xmi:idref="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" xmi:type="uml:ActivityPartition" name="Admin" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_59A272AE_9DF4_529C_80AB_6FAEC82562F4" ea_localid="14" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" xmi:type="uml:ActivityPartition" name="Sistem Website" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_59A272AE_9DF4_529C_80AB_6FAEC82562F4" ea_localid="15" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_94CC4D83_88AB_58D7_B49D_B297DE819781" xmi:type="uml:ActivityPartition" name="Database" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_59A272AE_9DF4_529C_80AB_6FAEC82562F4" ea_localid="16" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_5E73606D_07A1_58CD_A4F2_0A6ACCC57C27" xmi:type="uml:InitialNode" name="Mulai" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" ea_localid="17" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="100"/>
+      </element>
+      <element xmi:idref="EAID_A5D75648_F1FB_5962_AC82_A216388E9048" xmi:type="uml:Action" name="Membuka halaman Login (/login)" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" ea_localid="18" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_F62BDB5F_8404_574C_9EA8_3B34F460C489" xmi:type="uml:Action" name="Menampilkan form login (username &amp; password)" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" ea_localid="19" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A" xmi:type="uml:Action" name="Mengisi username &amp; password lalu klik Masuk ke Sistem" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" ea_localid="20" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_F87D8671_1FE6_5C83_A0FF_D373E4D48B55" xmi:type="uml:Action" name="Validasi akun pada tabel Admin (check_password_hash)" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_94CC4D83_88AB_58D7_B49D_B297DE819781" ea_localid="21" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_9AE40991_823F_560C_8833_13F506417F4F" xmi:type="uml:DecisionNode" name="Valid?" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" ea_localid="22" ea_eleType="element"/>
+        <properties ea_type="Decision"/>
+      </element>
+      <element xmi:idref="EAID_4F87D9AE_267A_5D99_874F_7422C4D6D10D" xmi:type="uml:Action" name="Tampilkan pesan username/password salah" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" ea_localid="23" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_E37AF8C2_AF2F_5967_ABF4_EFF6EA346925" xmi:type="uml:Action" name="Simpan session &amp; redirect ke Dashboard Admin (/admin)" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" ea_localid="24" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_55C95802_62F3_5EAA_946F_04AFC4383DD9" xmi:type="uml:ActivityFinalNode" name="Selesai" scope="public">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" owner="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" ea_localid="25" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="101"/>
+      </element>
+      <element xmi:idref="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" xmi:type="uml:Package" name="02_Activity_Diagram_Pengolahan_Analisis" scope="public">
+        <model package="EAPK_73E784A8_481D_5AD3_A0BE_F8335B398244" ea_localid="26" ea_eleType="package"/>
+      </element>
+      <element xmi:idref="EAID_626AA202_00FA_5735_9C53_68AD8B3A3E0A" xmi:type="uml:Activity" name="Activity Diagram Pengolahan Data dan Analisis Sentimen" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" ea_localid="27" ea_eleType="element"/>
+        <properties ea_type="Activity"/>
+      </element>
+      <element xmi:idref="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" xmi:type="uml:ActivityPartition" name="Admin" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_626AA202_00FA_5735_9C53_68AD8B3A3E0A" ea_localid="29" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" xmi:type="uml:ActivityPartition" name="Sistem (ProsesAnalisis)" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_626AA202_00FA_5735_9C53_68AD8B3A3E0A" ea_localid="30" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" xmi:type="uml:ActivityPartition" name="Database" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_626AA202_00FA_5735_9C53_68AD8B3A3E0A" ea_localid="31" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_7095192B_C6D2_5874_ADC1_CED354D20CEF" xmi:type="uml:InitialNode" name="Mulai" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" ea_localid="32" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="100"/>
+      </element>
+      <element xmi:idref="EAID_5B030B0F_A11D_527B_A362_546E6904A765" xmi:type="uml:Action" name="Tambah / Edit / Hapus / Import CSV Ulasan (/admin)" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" ea_localid="33" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_E06CB9A7_6CC0_588D_BDEB_25BF7070A55E" xmi:type="uml:Action" name="Menyimpan perubahan ke tabel Ulasan" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" ea_localid="34" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_5BCF5C46_0281_59A4_8059_0886F28504F5" xmi:type="uml:Action" name="Pilih rasio (70/80/90%) &amp; klik Jalankan Analisis Naïve Bayes" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" ea_localid="35" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_9D81CB43_2132_54DB_B048_1389CD642119" xmi:type="uml:Action" name="Mengambil seluruh data dari tabel Ulasan" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" ea_localid="36" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_F55130EF_94A8_512D_8941_8395699846BD" xmi:type="uml:Action" name="Text Preprocessing 5 Tahap (Case Folding - Stemming)" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" ea_localid="37" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_4469A3C0_B8CA_55CC_97F7_B3C1B8BDA669" xmi:type="uml:Action" name="Stratified Split &amp; Pembobotan TF-IDF" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" ea_localid="38" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_64792DBB_46DF_56A0_A16C_BB86267EEAD8" xmi:type="uml:Action" name="Multinomial Naïve Bayes &amp; Evaluasi Confusion Matrix" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" ea_localid="39" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_8E894F5F_32E2_5C45_9502_0CDDEC96BEFF" xmi:type="uml:Action" name="Simpan ke Hasil_Analisis &amp; Evaluasi_Model" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" ea_localid="40" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_A9587376_F2EA_53E7_8075_59C4D7DF5AEB" xmi:type="uml:Action" name="Tampilkan metrik, tabel hasil &amp; opsi Export CSV (/admin)" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" ea_localid="41" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_9D1A2E64_5B9A_5A26_B30B_C3D5FE2CA142" xmi:type="uml:ActivityFinalNode" name="Selesai" scope="public">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" owner="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" ea_localid="42" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="101"/>
+      </element>
+      <element xmi:idref="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" xmi:type="uml:Package" name="03_Activity_Diagram_Dashboard_Pengunjung" scope="public">
+        <model package="EAPK_73E784A8_481D_5AD3_A0BE_F8335B398244" ea_localid="43" ea_eleType="package"/>
+      </element>
+      <element xmi:idref="EAID_9662C61C_87F6_503C_9635_D4F480A3AB9F" xmi:type="uml:Activity" name="Activity Diagram Pengunjung Melihat Dashboard dan Evaluasi" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" ea_localid="44" ea_eleType="element"/>
+        <properties ea_type="Activity"/>
+      </element>
+      <element xmi:idref="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60" xmi:type="uml:ActivityPartition" name="Pengunjung" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_9662C61C_87F6_503C_9635_D4F480A3AB9F" ea_localid="46" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" xmi:type="uml:ActivityPartition" name="Sistem Website" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_9662C61C_87F6_503C_9635_D4F480A3AB9F" ea_localid="47" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_78E30815_DB33_5922_800A_A8339DA8B0A1" xmi:type="uml:ActivityPartition" name="Database" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_9662C61C_87F6_503C_9635_D4F480A3AB9F" ea_localid="48" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_380FB497_D214_5B0A_A752_F11C957296EC" xmi:type="uml:InitialNode" name="Mulai" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60" ea_localid="49" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="100"/>
+      </element>
+      <element xmi:idref="EAID_D3928735_3742_55CC_8E5B_E8E8AC185555" xmi:type="uml:Action" name="Mengakses halaman Dashboard Utama (/)" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60" ea_localid="50" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_E536809C_4B0E_58CC_B770_04D0083C46EE" xmi:type="uml:Action" name="Mengambil data Ulasan, Hasil_Analisis &amp; Evaluasi_Model" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_78E30815_DB33_5922_800A_A8339DA8B0A1" ea_localid="51" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_475A8FC9_7B6C_52D3_9896_4AF92E304D91" xmi:type="uml:Action" name="Tampilkan KPI, grafik sentimen, tren bulanan &amp; CRISP-DM" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" ea_localid="52" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1" xmi:type="uml:DecisionNode" name="Pilih Menu?" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60" ea_localid="53" ea_eleType="element"/>
+        <properties ea_type="Decision"/>
+      </element>
+      <element xmi:idref="EAID_E81AAB2D_BB3B_5B3A_931B_90149CCE369E" xmi:type="uml:Action" name="Halaman /ulasan: filter &amp; modal Detail Proses 5 tahap" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" ea_localid="54" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_745AD7D6_C20E_5E12_BFC3_E8BFA316DF39" xmi:type="uml:Action" name="Halaman /evaluasi: Confusion Matrix &amp; simulasi /api/simulate" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" ea_localid="55" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_29221CC2_3EFB_5D35_BA96_3D0B040DBEA5" xmi:type="uml:ActivityFinalNode" name="Selesai" scope="public">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" owner="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" ea_localid="56" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="101"/>
+      </element>
+      <element xmi:idref="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" xmi:type="uml:Package" name="04_Activity_Diagram_Lengkap_Login_sampai_Logout" scope="public">
+        <model package="EAPK_73E784A8_481D_5AD3_A0BE_F8335B398244" ea_localid="57" ea_eleType="package"/>
+      </element>
+      <element xmi:idref="EAID_C66FCC2B_88E3_5E3C_AAD6_903BDEA0DED6" xmi:type="uml:Activity" name="Activity Diagram Lengkap Website (Login sampai Logout)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" ea_localid="58" ea_eleType="element"/>
+        <properties ea_type="Activity"/>
+      </element>
+      <element xmi:idref="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" xmi:type="uml:ActivityPartition" name="Admin" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_C66FCC2B_88E3_5E3C_AAD6_903BDEA0DED6" ea_localid="60" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" xmi:type="uml:ActivityPartition" name="Sistem Website" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_C66FCC2B_88E3_5E3C_AAD6_903BDEA0DED6" ea_localid="61" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" xmi:type="uml:ActivityPartition" name="Database" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_C66FCC2B_88E3_5E3C_AAD6_903BDEA0DED6" ea_localid="62" ea_eleType="element"/>
+        <properties ea_type="ActivityPartition"/>
+      </element>
+      <element xmi:idref="EAID_2BA398A2_AF02_5837_87E0_8A814019B7CE" xmi:type="uml:InitialNode" name="Mulai" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" ea_localid="63" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="100"/>
+      </element>
+      <element xmi:idref="EAID_0769ADE2_A701_5FBC_A10B_22247A3726EB" xmi:type="uml:Action" name="Buka /login (atau redirect dari /admin jika belum login)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" ea_localid="64" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_A6623430_392E_5B65_B02F_209A51AD6A8B" xmi:type="uml:Action" name="Menampilkan form login (username &amp; password)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="65" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_1790C83A_406A_5148_9CEA_7D367E815424" xmi:type="uml:Action" name="Isi username &amp; password lalu klik Masuk ke Sistem" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" ea_localid="66" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_2CC7EC89_9C16_586D_B995_AF60CDDCA112" xmi:type="uml:Action" name="Validasi akun pada tabel Admin (check_password_hash)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" ea_localid="67" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_09889FF1_527F_5927_96BD_F62C307BD850" xmi:type="uml:DecisionNode" name="Valid?" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="68" ea_eleType="element"/>
+        <properties ea_type="Decision"/>
+      </element>
+      <element xmi:idref="EAID_B490ECB1_A005_5CA5_BD7D_60F326E5A8D7" xmi:type="uml:Action" name="Tampilkan pesan username/password salah" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" ea_localid="69" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_67A7A34F_92B6_5D73_BEF6_56812B888C99" xmi:type="uml:Action" name="Buat session admin_id &amp; buka Dashboard Admin (/admin)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="70" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9" xmi:type="uml:DecisionNode" name="Pilih Fitur?" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" ea_localid="71" ea_eleType="element"/>
+        <properties ea_type="Decision"/>
+      </element>
+      <element xmi:idref="EAID_03CC8C62_264E_5AB7_8D54_7C7069AD8B15" xmi:type="uml:Action" name="Tambah / Edit / Hapus / Import CSV (/admin/ulasan/*)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="72" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_A70134FE_69E0_5DAB_BD1D_0C5CC7749050" xmi:type="uml:Action" name="Simpan ke Ulasan &amp; otomatis update Hasil_Analisis" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" ea_localid="73" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_8B91D5B7_20C4_57FA_A0DE_C1AC0E831A4C" xmi:type="uml:Action" name="Rasio 70/80/90%: Preprocessing, TF-IDF, Naïve Bayes &amp; CM" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="74" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_99A457DF_A2CD_581C_82E8_A81201A31A9D" xmi:type="uml:Action" name="Simpan ke Hasil_Analisis &amp; Evaluasi_Model" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" ea_localid="75" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_FBA3C431_39D4_5BF0_A1C0_2D91F3F29FF3" xmi:type="uml:Action" name="Filter /admin atau unduh hasil CSV (/admin/export/csv)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="76" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512" xmi:type="uml:DecisionNode" name="Logout?" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" ea_localid="77" ea_eleType="element"/>
+        <properties ea_type="Decision"/>
+      </element>
+      <element xmi:idref="EAID_FAF1A70C_ACE8_551C_B97B_E4D5A116665D" xmi:type="uml:Action" name="Klik menu Keluar (/logout)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" ea_localid="78" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_DD9570C2_2C31_5379_B8AB_4D5CE73FFB3B" xmi:type="uml:Action" name="Jalankan session.clear() &amp; redirect ke Dashboard (/)" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="79" ea_eleType="element"/>
+        <properties ea_type="Action"/>
+      </element>
+      <element xmi:idref="EAID_682CD473_88CD_5EF1_BA9A_0B2ACBBF7529" xmi:type="uml:ActivityFinalNode" name="Selesai" scope="public">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" owner="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" ea_localid="80" ea_eleType="element"/>
+        <properties ea_type="StateNode" subtype="101"/>
+      </element>
+    </elements>
+    <connectors>
+      <connector xmi:idref="EAID_77589A27_6E75_55C0_84F8_AE0EC62A6E45">
+        <source xmi:idref="EAID_5E73606D_07A1_58CD_A4F2_0A6ACCC57C27">
+          <model ea_localid="17" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_A5D75648_F1FB_5962_AC82_A216388E9048">
+          <model ea_localid="18" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_784FF6EE_D386_5985_AD4E_33FB0607A041">
+        <source xmi:idref="EAID_A5D75648_F1FB_5962_AC82_A216388E9048">
+          <model ea_localid="18" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_F62BDB5F_8404_574C_9EA8_3B34F460C489">
+          <model ea_localid="19" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_5CF97267_1353_52FB_9301_ACAE803CEA77">
+        <source xmi:idref="EAID_F62BDB5F_8404_574C_9EA8_3B34F460C489">
+          <model ea_localid="19" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A">
+          <model ea_localid="20" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_FFE96560_E7F1_5A48_A5A5_A4850C3FE3E8">
+        <source xmi:idref="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A">
+          <model ea_localid="20" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_F87D8671_1FE6_5C83_A0FF_D373E4D48B55">
+          <model ea_localid="21" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_81E09C08_04D7_5BA6_ABD6_DF2145986FA7">
+        <source xmi:idref="EAID_F87D8671_1FE6_5C83_A0FF_D373E4D48B55">
+          <model ea_localid="21" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_9AE40991_823F_560C_8833_13F506417F4F">
+          <model ea_localid="22" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_3508CC65_7EC3_5395_B620_06E7411BFACC">
+        <source xmi:idref="EAID_9AE40991_823F_560C_8833_13F506417F4F">
+          <model ea_localid="22" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_4F87D9AE_267A_5D99_874F_7422C4D6D10D">
+          <model ea_localid="23" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Tidak]"/>
+      </connector>
+      <connector xmi:idref="EAID_8C84A649_E3F4_5361_B6EF_5DC080FF6B87">
+        <source xmi:idref="EAID_4F87D9AE_267A_5D99_874F_7422C4D6D10D">
+          <model ea_localid="23" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A">
+          <model ea_localid="20" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_0A7A2B21_73DF_5158_AEBB_63AF8A7B9294">
+        <source xmi:idref="EAID_9AE40991_823F_560C_8833_13F506417F4F">
+          <model ea_localid="22" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_E37AF8C2_AF2F_5967_ABF4_EFF6EA346925">
+          <model ea_localid="24" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Ya]"/>
+      </connector>
+      <connector xmi:idref="EAID_A5B5B087_C489_524D_9AA7_69FA43282FE1">
+        <source xmi:idref="EAID_E37AF8C2_AF2F_5967_ABF4_EFF6EA346925">
+          <model ea_localid="24" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_55C95802_62F3_5EAA_946F_04AFC4383DD9">
+          <model ea_localid="25" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_97BF02D4_6AEB_534B_A6BF_48F0077EA2EB">
+        <source xmi:idref="EAID_7095192B_C6D2_5874_ADC1_CED354D20CEF">
+          <model ea_localid="32" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_5B030B0F_A11D_527B_A362_546E6904A765">
+          <model ea_localid="33" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_D8BC877E_5553_5682_8DBB_299653ED18EF">
+        <source xmi:idref="EAID_5B030B0F_A11D_527B_A362_546E6904A765">
+          <model ea_localid="33" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_E06CB9A7_6CC0_588D_BDEB_25BF7070A55E">
+          <model ea_localid="34" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_F2441330_AF97_5517_97F9_FFC744CD3B6D">
+        <source xmi:idref="EAID_E06CB9A7_6CC0_588D_BDEB_25BF7070A55E">
+          <model ea_localid="34" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_5BCF5C46_0281_59A4_8059_0886F28504F5">
+          <model ea_localid="35" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_01192989_16A6_51F0_A6F1_A114A42B3192">
+        <source xmi:idref="EAID_5BCF5C46_0281_59A4_8059_0886F28504F5">
+          <model ea_localid="35" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_9D81CB43_2132_54DB_B048_1389CD642119">
+          <model ea_localid="36" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_A9F42358_4725_5C33_9F0F_C25C2F746696">
+        <source xmi:idref="EAID_9D81CB43_2132_54DB_B048_1389CD642119">
+          <model ea_localid="36" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_F55130EF_94A8_512D_8941_8395699846BD">
+          <model ea_localid="37" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_F87DD560_0A38_500D_818B_8DA00C0124D0">
+        <source xmi:idref="EAID_F55130EF_94A8_512D_8941_8395699846BD">
+          <model ea_localid="37" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_4469A3C0_B8CA_55CC_97F7_B3C1B8BDA669">
+          <model ea_localid="38" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_BDC9BA8E_FDFE_51EA_B99C_B3DBB9164040">
+        <source xmi:idref="EAID_4469A3C0_B8CA_55CC_97F7_B3C1B8BDA669">
+          <model ea_localid="38" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_64792DBB_46DF_56A0_A16C_BB86267EEAD8">
+          <model ea_localid="39" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_B541A9C5_7C90_5E36_A443_429F8686B272">
+        <source xmi:idref="EAID_64792DBB_46DF_56A0_A16C_BB86267EEAD8">
+          <model ea_localid="39" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_8E894F5F_32E2_5C45_9502_0CDDEC96BEFF">
+          <model ea_localid="40" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_CDA4A056_0C19_5B8A_A1B6_4651785653C0">
+        <source xmi:idref="EAID_8E894F5F_32E2_5C45_9502_0CDDEC96BEFF">
+          <model ea_localid="40" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_A9587376_F2EA_53E7_8075_59C4D7DF5AEB">
+          <model ea_localid="41" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_12C95244_BE82_5779_9D36_1D6EFEC0896A">
+        <source xmi:idref="EAID_A9587376_F2EA_53E7_8075_59C4D7DF5AEB">
+          <model ea_localid="41" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_9D1A2E64_5B9A_5A26_B30B_C3D5FE2CA142">
+          <model ea_localid="42" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_037748F1_444E_5063_97F9_3743C8598B18">
+        <source xmi:idref="EAID_380FB497_D214_5B0A_A752_F11C957296EC">
+          <model ea_localid="49" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_D3928735_3742_55CC_8E5B_E8E8AC185555">
+          <model ea_localid="50" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_6A45B489_CC1A_59A9_A5AF_5E374CC03310">
+        <source xmi:idref="EAID_D3928735_3742_55CC_8E5B_E8E8AC185555">
+          <model ea_localid="50" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_E536809C_4B0E_58CC_B770_04D0083C46EE">
+          <model ea_localid="51" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_57FF77EC_5D2E_5A58_B643_A14596897226">
+        <source xmi:idref="EAID_E536809C_4B0E_58CC_B770_04D0083C46EE">
+          <model ea_localid="51" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_475A8FC9_7B6C_52D3_9896_4AF92E304D91">
+          <model ea_localid="52" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_AFCFC4A2_8D9E_520F_B468_280A4C1CD5C7">
+        <source xmi:idref="EAID_475A8FC9_7B6C_52D3_9896_4AF92E304D91">
+          <model ea_localid="52" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1">
+          <model ea_localid="53" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_5FFB16FE_A559_5E40_9EF8_010BC5271B71">
+        <source xmi:idref="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1">
+          <model ea_localid="53" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_E81AAB2D_BB3B_5B3A_931B_90149CCE369E">
+          <model ea_localid="54" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Data Ulasan]"/>
+      </connector>
+      <connector xmi:idref="EAID_16FC432B_E8FD_5690_A84D_365D99E340B0">
+        <source xmi:idref="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1">
+          <model ea_localid="53" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_745AD7D6_C20E_5E12_BFC3_E8BFA316DF39">
+          <model ea_localid="55" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Evaluasi &amp; Simulasi]"/>
+      </connector>
+      <connector xmi:idref="EAID_12E50823_32AF_577A_A3E4_3D3A2404B817">
+        <source xmi:idref="EAID_E81AAB2D_BB3B_5B3A_931B_90149CCE369E">
+          <model ea_localid="54" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_29221CC2_3EFB_5D35_BA96_3D0B040DBEA5">
+          <model ea_localid="56" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_CCE7511C_687B_5821_ACAC_C38DE2B4CB87">
+        <source xmi:idref="EAID_745AD7D6_C20E_5E12_BFC3_E8BFA316DF39">
+          <model ea_localid="55" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_29221CC2_3EFB_5D35_BA96_3D0B040DBEA5">
+          <model ea_localid="56" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_7D4141B6_BD5B_5F46_A659_8EEA7159437A">
+        <source xmi:idref="EAID_2BA398A2_AF02_5837_87E0_8A814019B7CE">
+          <model ea_localid="63" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_0769ADE2_A701_5FBC_A10B_22247A3726EB">
+          <model ea_localid="64" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_B133493F_DA4F_5645_96E7_48744ABFD7A1">
+        <source xmi:idref="EAID_0769ADE2_A701_5FBC_A10B_22247A3726EB">
+          <model ea_localid="64" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_A6623430_392E_5B65_B02F_209A51AD6A8B">
+          <model ea_localid="65" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_24F9D408_1598_59C4_93E4_0ED0C7B4A2B9">
+        <source xmi:idref="EAID_A6623430_392E_5B65_B02F_209A51AD6A8B">
+          <model ea_localid="65" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_1790C83A_406A_5148_9CEA_7D367E815424">
+          <model ea_localid="66" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_A530005F_4CEA_5D60_898F_36E6E5882E63">
+        <source xmi:idref="EAID_1790C83A_406A_5148_9CEA_7D367E815424">
+          <model ea_localid="66" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_2CC7EC89_9C16_586D_B995_AF60CDDCA112">
+          <model ea_localid="67" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_8CE1CD54_757A_5135_9657_CE9E5425FAD8">
+        <source xmi:idref="EAID_2CC7EC89_9C16_586D_B995_AF60CDDCA112">
+          <model ea_localid="67" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_09889FF1_527F_5927_96BD_F62C307BD850">
+          <model ea_localid="68" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_B5CD8903_F5E8_598D_B2A2_D3C8F5BF7638">
+        <source xmi:idref="EAID_09889FF1_527F_5927_96BD_F62C307BD850">
+          <model ea_localid="68" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_B490ECB1_A005_5CA5_BD7D_60F326E5A8D7">
+          <model ea_localid="69" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Tidak]"/>
+      </connector>
+      <connector xmi:idref="EAID_8666C9BB_83B3_5107_B497_EF158ACB34CE">
+        <source xmi:idref="EAID_B490ECB1_A005_5CA5_BD7D_60F326E5A8D7">
+          <model ea_localid="69" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_1790C83A_406A_5148_9CEA_7D367E815424">
+          <model ea_localid="66" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_8E268615_7DD5_5187_AB07_482DF8607639">
+        <source xmi:idref="EAID_09889FF1_527F_5927_96BD_F62C307BD850">
+          <model ea_localid="68" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_67A7A34F_92B6_5D73_BEF6_56812B888C99">
+          <model ea_localid="70" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Ya]"/>
+      </connector>
+      <connector xmi:idref="EAID_5EDA4F0C_EFE2_504C_84EB_DF60E5FFB34C">
+        <source xmi:idref="EAID_67A7A34F_92B6_5D73_BEF6_56812B888C99">
+          <model ea_localid="70" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9">
+          <model ea_localid="71" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_0926468A_6F5F_5AAF_AA86_C37AFE496895">
+        <source xmi:idref="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9">
+          <model ea_localid="71" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_03CC8C62_264E_5AB7_8D54_7C7069AD8B15">
+          <model ea_localid="72" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[CRUD / Import CSV]"/>
+      </connector>
+      <connector xmi:idref="EAID_DC7F318C_DB71_5B9D_B42B_D353639CB3F0">
+        <source xmi:idref="EAID_03CC8C62_264E_5AB7_8D54_7C7069AD8B15">
+          <model ea_localid="72" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_A70134FE_69E0_5DAB_BD1D_0C5CC7749050">
+          <model ea_localid="73" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_400DD315_0C49_5FDA_A05A_F78B07A185C4">
+        <source xmi:idref="EAID_A70134FE_69E0_5DAB_BD1D_0C5CC7749050">
+          <model ea_localid="73" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512">
+          <model ea_localid="77" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_AF8422E7_DBEF_5C1F_BF32_6382A41F2470">
+        <source xmi:idref="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9">
+          <model ea_localid="71" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_8B91D5B7_20C4_57FA_A0DE_C1AC0E831A4C">
+          <model ea_localid="74" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Jalankan Analisis]"/>
+      </connector>
+      <connector xmi:idref="EAID_F1455AB4_20A8_5F48_9F88_9B06FED617CA">
+        <source xmi:idref="EAID_8B91D5B7_20C4_57FA_A0DE_C1AC0E831A4C">
+          <model ea_localid="74" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_99A457DF_A2CD_581C_82E8_A81201A31A9D">
+          <model ea_localid="75" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_A82A88F7_C136_5473_AAB3_3088CDD5CF01">
+        <source xmi:idref="EAID_99A457DF_A2CD_581C_82E8_A81201A31A9D">
+          <model ea_localid="75" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512">
+          <model ea_localid="77" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_05495B64_0F83_58A7_822E_1C9292BF99CD">
+        <source xmi:idref="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9">
+          <model ea_localid="71" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_FBA3C431_39D4_5BF0_A1C0_2D91F3F29FF3">
+          <model ea_localid="76" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Filter / Export CSV]"/>
+      </connector>
+      <connector xmi:idref="EAID_8AE215A4_E513_5AFE_A4CA_1C223EC77432">
+        <source xmi:idref="EAID_FBA3C431_39D4_5BF0_A1C0_2D91F3F29FF3">
+          <model ea_localid="76" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512">
+          <model ea_localid="77" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_2F6EC59B_B859_55C7_BE97_F789975AE10F">
+        <source xmi:idref="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512">
+          <model ea_localid="77" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9">
+          <model ea_localid="71" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Tidak]"/>
+      </connector>
+      <connector xmi:idref="EAID_183710CD_6FC0_545E_A313_30927A3FE033">
+        <source xmi:idref="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512">
+          <model ea_localid="77" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_FAF1A70C_ACE8_551C_B97B_E4D5A116665D">
+          <model ea_localid="78" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+        <labels mt="[Ya]"/>
+      </connector>
+      <connector xmi:idref="EAID_B62FDF82_C509_554F_89E8_B099C12AAD8F">
+        <source xmi:idref="EAID_FAF1A70C_ACE8_551C_B97B_E4D5A116665D">
+          <model ea_localid="78" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_DD9570C2_2C31_5379_B8AB_4D5CE73FFB3B">
+          <model ea_localid="79" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+      <connector xmi:idref="EAID_FF3BEA66_D8AE_5083_B022_61F6C5AF2DB4">
+        <source xmi:idref="EAID_DD9570C2_2C31_5379_B8AB_4D5CE73FFB3B">
+          <model ea_localid="79" type="ActivityNode"/>
+        </source>
+        <target xmi:idref="EAID_682CD473_88CD_5EF1_BA9A_0B2ACBBF7529">
+          <model ea_localid="80" type="ActivityNode"/>
+        </target>
+        <properties ea_type="ControlFlow" direction="Source -&gt; Destination"/>
+      </connector>
+    </connectors>
+    <diagrams>
+      <diagram xmi:id="EAID_BA4B0042_FBF7_5161_B07B_FC2AC438CA4F">
+        <model package="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9" localID="13" owner="EAPK_1656B392_79AA_52AF_8BD4_9937CA7D6BA9"/>
+        <properties name="Activity Diagram Login Admin" type="Activity"/>
+        <project author="Adrian Bagas &amp; Muhammad Afansyah" version="1.0"/>
+        <elements>
+          <element geometry="Left=40;Top=30;Right=320;Bottom=910;" subject="EAID_19E1A90F_AE8C_55BA_B1D4_321FB932C600" seqno="1"/>
+          <element geometry="Left=320;Top=30;Right=600;Bottom=910;" subject="EAID_9DBDC1F0_7D7B_555C_9132_06ECA434A7DA" seqno="2"/>
+          <element geometry="Left=600;Top=30;Right=880;Bottom=910;" subject="EAID_94CC4D83_88AB_58D7_B49D_B297DE819781" seqno="3"/>
+          <element geometry="Left=168;Top=88;Right=192;Bottom=112;" subject="EAID_5E73606D_07A1_58CD_A4F2_0A6ACCC57C27" seqno="4"/>
+          <element geometry="Left=75;Top=167;Right=285;Bottom=223;" subject="EAID_A5D75648_F1FB_5962_AC82_A216388E9048" seqno="5"/>
+          <element geometry="Left=355;Top=262;Right=565;Bottom=318;" subject="EAID_F62BDB5F_8404_574C_9EA8_3B34F460C489" seqno="6"/>
+          <element geometry="Left=75;Top=357;Right=285;Bottom=413;" subject="EAID_B464B63F_0DAA_5F6B_95B2_7E565DDCF66A" seqno="7"/>
+          <element geometry="Left=635;Top=452;Right=845;Bottom=508;" subject="EAID_F87D8671_1FE6_5C83_A0FF_D373E4D48B55" seqno="8"/>
+          <element geometry="Left=438;Top=553;Right=482;Bottom=597;" subject="EAID_9AE40991_823F_560C_8833_13F506417F4F" seqno="9"/>
+          <element geometry="Left=75;Top=547;Right=285;Bottom=603;" subject="EAID_4F87D9AE_267A_5D99_874F_7422C4D6D10D" seqno="10"/>
+          <element geometry="Left=355;Top=642;Right=565;Bottom=698;" subject="EAID_E37AF8C2_AF2F_5967_ABF4_EFF6EA346925" seqno="11"/>
+          <element geometry="Left=448;Top=753;Right=472;Bottom=777;" subject="EAID_55C95802_62F3_5EAA_946F_04AFC4383DD9" seqno="12"/>
+        </elements>
+      </diagram>
+      <diagram xmi:id="EAID_88579BEF_E768_5AFF_B27C_E46EDD66E21B">
+        <model package="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA" localID="28" owner="EAPK_054C3057_3680_5C12_8FE7_C4F729287BFA"/>
+        <properties name="Activity Diagram Pengolahan Data dan Analisis Sentimen" type="Activity"/>
+        <project author="Adrian Bagas &amp; Muhammad Afansyah" version="1.0"/>
+        <elements>
+          <element geometry="Left=40;Top=30;Right=320;Bottom=1195;" subject="EAID_D916B0E6_D904_5FF3_8C17_A17E5E0306B5" seqno="1"/>
+          <element geometry="Left=320;Top=30;Right=600;Bottom=1195;" subject="EAID_15819A2D_467C_5521_AE94_976CD8FC0E05" seqno="2"/>
+          <element geometry="Left=600;Top=30;Right=880;Bottom=1195;" subject="EAID_719D5361_B6D0_579A_8AB2_7F5F9B08AD26" seqno="3"/>
+          <element geometry="Left=168;Top=88;Right=192;Bottom=112;" subject="EAID_7095192B_C6D2_5874_ADC1_CED354D20CEF" seqno="4"/>
+          <element geometry="Left=75;Top=167;Right=285;Bottom=223;" subject="EAID_5B030B0F_A11D_527B_A362_546E6904A765" seqno="5"/>
+          <element geometry="Left=635;Top=262;Right=845;Bottom=318;" subject="EAID_E06CB9A7_6CC0_588D_BDEB_25BF7070A55E" seqno="6"/>
+          <element geometry="Left=75;Top=357;Right=285;Bottom=413;" subject="EAID_5BCF5C46_0281_59A4_8059_0886F28504F5" seqno="7"/>
+          <element geometry="Left=635;Top=452;Right=845;Bottom=508;" subject="EAID_9D81CB43_2132_54DB_B048_1389CD642119" seqno="8"/>
+          <element geometry="Left=355;Top=547;Right=565;Bottom=603;" subject="EAID_F55130EF_94A8_512D_8941_8395699846BD" seqno="9"/>
+          <element geometry="Left=355;Top=642;Right=565;Bottom=698;" subject="EAID_4469A3C0_B8CA_55CC_97F7_B3C1B8BDA669" seqno="10"/>
+          <element geometry="Left=355;Top=737;Right=565;Bottom=793;" subject="EAID_64792DBB_46DF_56A0_A16C_BB86267EEAD8" seqno="11"/>
+          <element geometry="Left=635;Top=832;Right=845;Bottom=888;" subject="EAID_8E894F5F_32E2_5C45_9502_0CDDEC96BEFF" seqno="12"/>
+          <element geometry="Left=355;Top=927;Right=565;Bottom=983;" subject="EAID_A9587376_F2EA_53E7_8075_59C4D7DF5AEB" seqno="13"/>
+          <element geometry="Left=448;Top=1038;Right=472;Bottom=1062;" subject="EAID_9D1A2E64_5B9A_5A26_B30B_C3D5FE2CA142" seqno="14"/>
+        </elements>
+      </diagram>
+      <diagram xmi:id="EAID_5C0367AD_9898_5528_8B9C_4FC2974650FD">
+        <model package="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5" localID="45" owner="EAPK_83F80521_C661_51AF_A1A7_C4C33F9481D5"/>
+        <properties name="Activity Diagram Pengunjung Melihat Dashboard dan Evaluasi" type="Activity"/>
+        <project author="Adrian Bagas &amp; Muhammad Afansyah" version="1.0"/>
+        <elements>
+          <element geometry="Left=40;Top=30;Right=320;Bottom=910;" subject="EAID_5C30616A_7F35_511A_8E4B_67AEC0BF0A60" seqno="1"/>
+          <element geometry="Left=320;Top=30;Right=600;Bottom=910;" subject="EAID_5EA5F156_CAE7_5438_9D44_0453B3290D0A" seqno="2"/>
+          <element geometry="Left=600;Top=30;Right=880;Bottom=910;" subject="EAID_78E30815_DB33_5922_800A_A8339DA8B0A1" seqno="3"/>
+          <element geometry="Left=168;Top=88;Right=192;Bottom=112;" subject="EAID_380FB497_D214_5B0A_A752_F11C957296EC" seqno="4"/>
+          <element geometry="Left=75;Top=167;Right=285;Bottom=223;" subject="EAID_D3928735_3742_55CC_8E5B_E8E8AC185555" seqno="5"/>
+          <element geometry="Left=635;Top=262;Right=845;Bottom=318;" subject="EAID_E536809C_4B0E_58CC_B770_04D0083C46EE" seqno="6"/>
+          <element geometry="Left=355;Top=357;Right=565;Bottom=413;" subject="EAID_475A8FC9_7B6C_52D3_9896_4AF92E304D91" seqno="7"/>
+          <element geometry="Left=158;Top=458;Right=202;Bottom=502;" subject="EAID_4FE27F31_D581_5CA5_8951_26A6235A37B1" seqno="8"/>
+          <element geometry="Left=355;Top=547;Right=565;Bottom=603;" subject="EAID_E81AAB2D_BB3B_5B3A_931B_90149CCE369E" seqno="9"/>
+          <element geometry="Left=355;Top=642;Right=565;Bottom=698;" subject="EAID_745AD7D6_C20E_5E12_BFC3_E8BFA316DF39" seqno="10"/>
+          <element geometry="Left=448;Top=753;Right=472;Bottom=777;" subject="EAID_29221CC2_3EFB_5D35_BA96_3D0B040DBEA5" seqno="11"/>
+        </elements>
+      </diagram>
+      <diagram xmi:id="EAID_5F819187_A6BD_558E_BD48_B719418F5EB6">
+        <model package="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6" localID="59" owner="EAPK_C5D5D8BA_0CAC_5B45_B078_F03193B480B6"/>
+        <properties name="Activity Diagram Lengkap Website (Login sampai Logout)" type="Activity"/>
+        <project author="Adrian Bagas &amp; Muhammad Afansyah" version="1.0"/>
+        <elements>
+          <element geometry="Left=40;Top=30;Right=320;Bottom=1575;" subject="EAID_61C1EFA9_B55E_5582_AA73_49AA218C1C76" seqno="1"/>
+          <element geometry="Left=320;Top=30;Right=600;Bottom=1575;" subject="EAID_B6A7438B_D3C6_5B56_8F07_B11F0D613DA3" seqno="2"/>
+          <element geometry="Left=600;Top=30;Right=880;Bottom=1575;" subject="EAID_930C1CC9_7AE7_5E81_8651_719022AA89A7" seqno="3"/>
+          <element geometry="Left=168;Top=88;Right=192;Bottom=112;" subject="EAID_2BA398A2_AF02_5837_87E0_8A814019B7CE" seqno="4"/>
+          <element geometry="Left=75;Top=167;Right=285;Bottom=223;" subject="EAID_0769ADE2_A701_5FBC_A10B_22247A3726EB" seqno="5"/>
+          <element geometry="Left=355;Top=262;Right=565;Bottom=318;" subject="EAID_A6623430_392E_5B65_B02F_209A51AD6A8B" seqno="6"/>
+          <element geometry="Left=75;Top=357;Right=285;Bottom=413;" subject="EAID_1790C83A_406A_5148_9CEA_7D367E815424" seqno="7"/>
+          <element geometry="Left=635;Top=452;Right=845;Bottom=508;" subject="EAID_2CC7EC89_9C16_586D_B995_AF60CDDCA112" seqno="8"/>
+          <element geometry="Left=438;Top=553;Right=482;Bottom=597;" subject="EAID_09889FF1_527F_5927_96BD_F62C307BD850" seqno="9"/>
+          <element geometry="Left=75;Top=547;Right=285;Bottom=603;" subject="EAID_B490ECB1_A005_5CA5_BD7D_60F326E5A8D7" seqno="10"/>
+          <element geometry="Left=355;Top=642;Right=565;Bottom=698;" subject="EAID_67A7A34F_92B6_5D73_BEF6_56812B888C99" seqno="11"/>
+          <element geometry="Left=158;Top=743;Right=202;Bottom=787;" subject="EAID_B347B034_2E73_5755_A53D_A4A17C4D67E9" seqno="12"/>
+          <element geometry="Left=355;Top=832;Right=565;Bottom=888;" subject="EAID_03CC8C62_264E_5AB7_8D54_7C7069AD8B15" seqno="13"/>
+          <element geometry="Left=635;Top=832;Right=845;Bottom=888;" subject="EAID_A70134FE_69E0_5DAB_BD1D_0C5CC7749050" seqno="14"/>
+          <element geometry="Left=355;Top=927;Right=565;Bottom=983;" subject="EAID_8B91D5B7_20C4_57FA_A0DE_C1AC0E831A4C" seqno="15"/>
+          <element geometry="Left=635;Top=927;Right=845;Bottom=983;" subject="EAID_99A457DF_A2CD_581C_82E8_A81201A31A9D" seqno="16"/>
+          <element geometry="Left=355;Top=1022;Right=565;Bottom=1078;" subject="EAID_FBA3C431_39D4_5BF0_A1C0_2D91F3F29FF3" seqno="17"/>
+          <element geometry="Left=158;Top=1123;Right=202;Bottom=1167;" subject="EAID_3E333C00_7A25_55B2_8060_8A3CA3998512" seqno="18"/>
+          <element geometry="Left=75;Top=1212;Right=285;Bottom=1268;" subject="EAID_FAF1A70C_ACE8_551C_B97B_E4D5A116665D" seqno="19"/>
+          <element geometry="Left=355;Top=1307;Right=565;Bottom=1363;" subject="EAID_DD9570C2_2C31_5379_B8AB_4D5CE73FFB3B" seqno="20"/>
+          <element geometry="Left=448;Top=1418;Right=472;Bottom=1442;" subject="EAID_682CD473_88CD_5EF1_BA9A_0B2ACBBF7529" seqno="21"/>
+        </elements>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

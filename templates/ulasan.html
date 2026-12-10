@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Data Ulasan &amp; Sentimen - Analisis Sentimen BRImo{% endblock %}
+{% block page_heading %}Data Ulasan &amp; Hasil Klasifikasi Sentimen{% endblock %}
+{% block page_subtitle %}Daftar Ulasan Aplikasi BRImo Google Play Store Beserta Tahapan Preprocessing &amp; Prediksi Naïve Bayes{% endblock %}
+
+{% block content %}
+<!-- Ringkasan Cepat -->
+<section class="grid-3">
+  <div class="kpi-card">
+    <div class="kpi-header"><span>Total Ulasan Terfilter</span></div>
+    <div class="kpi-value">{{ total_filtered }}</div>
+    <div class="kpi-meta">Dari total {{ stats.total_ulasan }} data di basis data</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header"><span>Sentimen Positif</span></div>
+    <div class="kpi-value" style="color:var(--pos-text);">{{ stats.positif }}</div>
+    <div class="kpi-meta">{{ stats.persen_positif }}% ulasan terklasifikasi Positif</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-header"><span>Sentimen Negatif</span></div>
+    <div class="kpi-value" style="color:var(--neg-text);">{{ stats.negatif }}</div>
+    <div class="kpi-meta">{{ stats.persen_negatif }}% ulasan terklasifikasi Negatif</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Tabel Ulasan Pengguna BRImo</h2>
+      <p class="card-desc">Klik tombol <strong>Detail Proses</strong> untuk melihat hasil 5 tahapan text preprocessing &amp; probabilitas Naïve Bayes</p>
+    </div>
+  </div>
+
+  <!-- Filter Form -->
+  <form method="get" action="{{ url_for('ulasan') }}" class="filter-bar">
+    <div class="search-box">
+      <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Cari kata kunci ulasan atau nama pengguna..." />
+    </div>
+    <div class="select-box">
+      <select name="sentimen" class="form-select">
+        <option value="">Semua Sentimen</option>
+        <option value="Positif" {% if sentimen == 'Positif' %}selected{% endif %}>Sentimen Positif</option>
+        <option value="Negatif" {% if sentimen == 'Negatif' %}selected{% endif %}>Sentimen Negatif</option>
+      </select>
+    </div>
+    <div class="select-box">
+      <select name="rating" class="form-select">
+        <option value="">Semua Rating</option>
+        {% for st in [5, 4, 3, 2, 1] %}
+          <option value="{{ st }}" {% if rating == st|string %}selected{% endif %}>Rating {{ st }} ★</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Filter</button>
+    {% if search or sentimen or rating %}
+      <a href="{{ url_for('ulasan') }}" class="btn btn-outline">Reset</a>
+    {% endif %}
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Pengguna</th>
+          <th>Isi Ulasan</th>
+          <th>Rating</th>
+          <th>Tanggal</th>
+          <th>Sentimen</th>
+          <th>Probabilitas</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if reviews %}
+          {% for r in reviews %}
+          <tr>
+            <td style="color:var(--text-light);font-variant-numeric:tabular-nums;">#{{ r.id_ulasan }}</td>
+            <td><strong>{{ r.nama_pengguna }}</strong></td>
+            <td style="max-width:380px;">
+              <div>{{ r.isi_ulasan }}</div>
+              {% if r.hasil_stemming %}
+                <div style="font-size:11.5px;color:var(--text-light);margin-top:4px;">
+                  <em>Stemming:</em> <code>{{ r.hasil_stemming }}</code>
+                </div>
+              {% endif %}
+            </td>
+            <td><span class="stars">{{ "★" * r.rating }}{{ "☆" * (5 - r.rating) }}</span></td>
+            <td style="white-space:nowrap;">{{ r.tanggal_ulasan }}</td>
+            <td>
+              {% if r.sentimen == 'Positif' %}
+                <span class="badge badge-positif">Positif</span>
+              {% elif r.sentimen == 'Negatif' %}
+                <span class="badge badge-negatif">Negatif</span>
+              {% else %}
+                <span class="badge badge-blue">Belum Dianalisis</span>
+              {% endif %}
+            </td>
+            <td style="white-space:nowrap;font-size:12.5px;font-variant-numeric:tabular-nums;">
+              <div>Pos: <strong>{{ "%.1f"|format((r.prob_positif or 0) * 100) }}%</strong></div>
+              <div>Neg: <strong>{{ "%.1f"|format((r.prob_negatif or 0) * 100) }}%</strong></div>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                onclick='showPreprocessingDetail({{ r | tojson }})'
+              >
+                Detail Proses
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="8" style="text-align:center;padding:30px;color:var(--text-light);">
+              Tidak ditemukan data ulasan yang sesuai dengan kriteria filter.
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <span>Halaman <strong>{{ page }}</strong> dari <strong>{{ total_pages }}</strong> ({{ total_filtered }} data)</span>
+    <div class="page-links">
+      {% if page > 1 %}
+        <a href="{{ url_for('ulasan', page=page-1, q=search, sentimen=sentimen, rating=rating) }}" class="page-btn">← Sebelumnya</a>
+      {% endif %}
+      {% for p in range(1, total_pages + 1) %}
+        {% if p == page or (p >= page - 2 and p <= page + 2) %}
+          <a href="{{ url_for('ulasan', page=p, q=search, sentimen=sentimen, rating=rating) }}" class="page-btn {% if p == page %}active{% endif %}">{{ p }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if page < total_pages %}
+        <a href="{{ url_for('ulasan', page=page+1, q=search, sentimen=sentimen, rating=rating) }}" class="page-btn">Berikutnya →</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Modal Detail 5 Tahap Preprocessing -->
+<div class="modal-backdrop" id="prepModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="card-title">Detail Tahapan Preprocessing &amp; Klasifikasi</h3>
+      <button type="button" class="modal-close" onclick="closeModal('prepModal')">&times;</button>
+    </div>
+    <div id="prepModalBody"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function showPreprocessingDetail(row) {
+    const body = document.getElementById("prepModalBody");
+    const badgeClass = row.sentimen === "Positif" ? "badge-positif" : "badge-negatif";
+    const posPct = ((row.prob_positif || 0) * 100).toFixed(2);
+    const negPct = ((row.prob_negatif || 0) * 100).toFixed(2);
+
+    body.innerHTML = `
+      <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong>${escapeHtml(row.nama_pengguna || "Pengguna")}</strong>
+          <span style="color:#64748b;font-size:12.5px;margin-left:8px;">${escapeHtml(row.tanggal_ulasan)}</span>
+        </div>
+        <span class="badge ${badgeClass}">Hasil Prediksi: ${escapeHtml(row.sentimen || "-")}</span>
+      </div>
+
+      <div class="prep-stage">
+        <div class="prep-stage-title">Teks Ulasan Asli</div>
+        <div style="font-size:13.5px;">${escapeHtml(row.isi_ulasan)}</div>
+      </div>
+
+      <div class="prep-stage">
+        <div class="prep-stage-title">1. Case Folding</div>
+        <div style="font-family:monospace;font-size:12.5px;">${escapeHtml(row.hasil_case_folding || "-")}</div>
+      </div>
+
+      <div class="prep-stage">
+        <div class="prep-stage-title">2. Tokenizing</div>
+        <div style="font-family:monospace;font-size:12.5px;">${escapeHtml(row.hasil_tokenizing || "-")}</div>
+      </div>
+
+      <div class="prep-stage">
+        <div class="prep-stage-title">3. Filtering (Stopword Removal)</div>
+        <div style="font-family:monospace;font-size:12.5px;">${escapeHtml(row.hasil_filtering || "-")}</div>
+      </div>
+
+      <div class="prep-stage">
+        <div class="prep-stage-title">4. Normalisasi Kata</div>
+        <div style="font-family:monospace;font-size:12.5px;">${escapeHtml(row.hasil_normalisasi || "-")}</div>
+      </div>
+
+      <div class="prep-stage">
+        <div class="prep-stage-title">5. Stemming (Kata Dasar)</div>
+        <div style="font-family:monospace;font-size:12.5px;font-weight:700;color:#00529c;">${escapeHtml(row.hasil_stemming || "-")}</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <div style="padding:10px;border-radius:8px;background:var(--pos-bg);color:var(--pos-text);font-size:13px;">
+          Probabilitas Positif: <strong>${posPct}%</strong>
+        </div>
+        <div style="padding:10px;border-radius:8px;background:var(--neg-bg);color:var(--neg-text);font-size:13px;">
+          Probabilitas Negatif: <strong>${negPct}%</strong>
+        </div>
+      </div>
+    `;
+    openModal("prepModal");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+</script>
+{% endblock %}
