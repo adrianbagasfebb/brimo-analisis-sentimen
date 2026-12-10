@@ -1,103 +1,143 @@
 import csv
 import os
-import sqlite3
 from datetime import datetime
+
+import psycopg2
+from psycopg2.extras import RealDictCursor
 from werkzeug.security import generate_password_hash
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "brimo_sentiment.db")
+
+class CursorAdapter:
+    """Adapter kecil agar query lama berbentuk tanda tanya cocok dengan PostgreSQL."""
+    def __init__(self, cursor):
+        self._cursor = cursor
+
+    def execute(self, query, params=None):
+        query = query.replace("?", "%s")
+        if params is None:
+            return self._cursor.execute(query)
+        return self._cursor.execute(query, params)
+
+    def executemany(self, query, params_seq):
+        query = query.replace("?", "%s")
+        return self._cursor.executemany(query, params_seq)
+
+    def fetchone(self):
+        return self._cursor.fetchone()
+
+    def fetchall(self):
+        return self._cursor.fetchall()
+
+    @property
+    def rowcount(self):
+        return self._cursor.rowcount
+
+    def close(self):
+        self._cursor.close()
+
+
+class ConnectionAdapter:
+    def __init__(self, connection):
+        self._connection = connection
+
+    def cursor(self):
+        return CursorAdapter(self._connection.cursor(cursor_factory=RealDictCursor))
+
+    def commit(self):
+        self._connection.commit()
+
+    def rollback(self):
+        self._connection.rollback()
+
+    def close(self):
+        self._connection.close()
 
 
 def get_connection():
-    """Membuka koneksi ke database SQLite dengan dukungan foreign key dan Row factory."""
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON;")
-    return conn
+    """Membuka koneksi ke Supabase PostgreSQL melalui DATABASE_URL."""
+    database_url = os.environ.get("DATABASE_URL")
+    if not database_url:
+        raise RuntimeError(
+            "DATABASE_URL belum diatur. Tambahkan connection string Supabase "
+            "pada Environment Variables di Vercel atau file .env lokal."
+        )
+    connection = psycopg2.connect(database_url, sslmode="require", connect_timeout=10)
+    return ConnectionAdapter(connection)
 
 
 def init_db():
-    """
-    Menginisialisasi struktur tabel sesuai rancangan LRS (Bab 3.2.3 Gambar 3.5):
-    - Admin(id_admin, username, password, nama)
-    - Ulasan(id_ulasan, id_admin, isi_ulasan, rating, tanggal_ulasan, label_aktual)
-    - Hasil_Analisis(id_hasil, id_ulasan, sentimen, tanggal_analisis, ...)
-    Ditambah tabel Evaluasi_Model untuk menyimpan riwayat pengujian Confusion Matrix.
-    """
+    """Membuat tabel aplikasi pada Supabase PostgreSQL jika belum tersedia."""
     conn = get_connection()
     cur = conn.cursor()
-
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS Admin (
-            id_admin INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT NOT NULL UNIQUE,
-            password TEXT NOT NULL,
-            nama TEXT NOT NULL
-        );
-    """)
-
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS Ulasan (
-            id_ulasan INTEGER PRIMARY KEY AUTOINCREMENT,
-            id_admin INTEGER NOT NULL,
-            nama_pengguna TEXT DEFAULT 'Pengguna Google Play',
-            isi_ulasan TEXT NOT NULL,
-            rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
-            tanggal_ulasan TEXT NOT NULL,
-            label_aktual TEXT CHECK(label_aktual IN ('Positif', 'Negatif')),
-            FOREIGN KEY (id_admin) REFERENCES Admin(id_admin) ON DELETE CASCADE
-        );
-    """)
-
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS Hasil_Analisis (
-            id_hasil INTEGER PRIMARY KEY AUTOINCREMENT,
-            id_ulasan INTEGER NOT NULL UNIQUE,
-            sentimen TEXT NOT NULL CHECK(sentimen IN ('Positif', 'Negatif')),
-            prob_positif REAL NOT NULL DEFAULT 0.0,
-            prob_negatif REAL NOT NULL DEFAULT 0.0,
-            hasil_case_folding TEXT DEFAULT '',
-            hasil_tokenizing TEXT DEFAULT '',
-            hasil_filtering TEXT DEFAULT '',
-            hasil_normalisasi TEXT DEFAULT '',
-            hasil_stemming TEXT DEFAULT '',
-            tanggal_analisis TEXT NOT NULL,
-            FOREIGN KEY (id_ulasan) REFERENCES Ulasan(id_ulasan) ON DELETE CASCADE
-        );
-    """)
-
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS Evaluasi_Model (
-            id_evaluasi INTEGER PRIMARY KEY AUTOINCREMENT,
-            total_data INTEGER NOT NULL,
-            jumlah_latih INTEGER NOT NULL,
-            jumlah_uji INTEGER NOT NULL,
-            rasio_latih REAL NOT NULL,
-            tp INTEGER NOT NULL,
-            tn INTEGER NOT NULL,
-            fp INTEGER NOT NULL,
-            fn INTEGER NOT NULL,
-            accuracy REAL NOT NULL,
-            precision_score REAL NOT NULL,
-            recall_score REAL NOT NULL,
-            f1_score REAL NOT NULL,
-            jumlah_fitur_tfidf INTEGER NOT NULL,
-            top_kata_positif TEXT DEFAULT '[]',
-            top_kata_negatif TEXT DEFAULT '[]',
-            tanggal_evaluasi TEXT NOT NULL
-        );
-    """)
-
-    conn.commit()
-    conn.close()
+    try:
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS Admin (
+                id_admin BIGSERIAL PRIMARY KEY,
+                username TEXT NOT NULL UNIQUE,
+                password TEXT NOT NULL,
+                nama TEXT NOT NULL
+            );
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS Ulasan (
+                id_ulasan BIGSERIAL PRIMARY KEY,
+                id_admin BIGINT NOT NULL REFERENCES Admin(id_admin) ON DELETE CASCADE,
+                nama_pengguna TEXT DEFAULT 'Pengguna Google Play',
+                isi_ulasan TEXT NOT NULL,
+                rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+                tanggal_ulasan TEXT NOT NULL,
+                label_aktual TEXT CHECK (label_aktual IN ('Positif', 'Negatif'))
+            );
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS Hasil_Analisis (
+                id_hasil BIGSERIAL PRIMARY KEY,
+                id_ulasan BIGINT NOT NULL UNIQUE REFERENCES Ulasan(id_ulasan) ON DELETE CASCADE,
+                sentimen TEXT NOT NULL CHECK (sentimen IN ('Positif', 'Negatif')),
+                prob_positif DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+                prob_negatif DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+                hasil_case_folding TEXT DEFAULT '',
+                hasil_tokenizing TEXT DEFAULT '',
+                hasil_filtering TEXT DEFAULT '',
+                hasil_normalisasi TEXT DEFAULT '',
+                hasil_stemming TEXT DEFAULT '',
+                tanggal_analisis TEXT NOT NULL
+            );
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS Evaluasi_Model (
+                id_evaluasi BIGSERIAL PRIMARY KEY,
+                total_data INTEGER NOT NULL,
+                jumlah_latih INTEGER NOT NULL,
+                jumlah_uji INTEGER NOT NULL,
+                rasio_latih DOUBLE PRECISION NOT NULL,
+                tp INTEGER NOT NULL,
+                tn INTEGER NOT NULL,
+                fp INTEGER NOT NULL,
+                fn INTEGER NOT NULL,
+                accuracy DOUBLE PRECISION NOT NULL,
+                precision_score DOUBLE PRECISION NOT NULL,
+                recall_score DOUBLE PRECISION NOT NULL,
+                f1_score DOUBLE PRECISION NOT NULL,
+                jumlah_fitur_tfidf INTEGER NOT NULL,
+                top_kata_positif TEXT DEFAULT '[]',
+                top_kata_negatif TEXT DEFAULT '[]',
+                tanggal_evaluasi TEXT NOT NULL
+            );
+        """)
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()
 
 
 def _sample_reviews():
-    """
-    Memuat dataset ulasan aplikasi BRImo dari file dataset_brimo_google_play.csv
-    (150 ulasan Google Play Store: reviewId, userName, content, score, at).
-    """
-    csv_path = os.path.join(BASE_DIR, "dataset_brimo_google_play.csv")
+    """Membaca dataset awal dari CSV yang disertakan dalam project."""
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(base_dir, "dataset_brimo_google_play.csv")
     reviews = []
     if os.path.exists(csv_path):
         with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
@@ -108,7 +148,7 @@ def _sample_reviews():
                     continue
                 try:
                     rating = min(max(int(float(row.get("score") or 5)), 1), 5)
-                except ValueError:
+                except (ValueError, TypeError):
                     rating = 5
                 tgl = (row.get("at") or "").strip()[:10] or datetime.now().strftime("%Y-%m-%d")
                 nama = (row.get("userName") or "Pengguna Google Play").strip()
@@ -124,45 +164,40 @@ def _sample_reviews():
 
 
 def seed_initial_data():
-    """Mengisi akun admin default dan dataset awal ulasan BRImo jika database masih kosong."""
+    """Membuat tabel, akun admin awal, dan dataset awal jika tabel ulasan kosong."""
     init_db()
     conn = get_connection()
     cur = conn.cursor()
+    try:
+        cur.execute("SELECT id_admin FROM Admin WHERE username = ?", ("admin",))
+        admin_row = cur.fetchone()
+        if not admin_row:
+            cur.execute(
+                "INSERT INTO Admin (username, password, nama) VALUES (?, ?, ?) RETURNING id_admin",
+                ("admin", generate_password_hash("admin123"), "Adrian & Afansyah (Admin)"),
+            )
+            admin_id = cur.fetchone()["id_admin"]
+        else:
+            admin_id = admin_row["id_admin"]
 
-    # Pastikan akun admin default tersedia
-    cur.execute("SELECT id_admin FROM Admin WHERE username = ?", ("admin",))
-    admin_row = cur.fetchone()
-    if not admin_row:
-        cur.execute(
-            "INSERT INTO Admin (username, password, nama) VALUES (?, ?, ?)",
-            ("admin", generate_password_hash("admin123"), "Adrian & Afansyah (Admin)"),
-        )
-        admin_id = cur.lastrowid
-    else:
-        admin_id = admin_row["id_admin"]
-
-    # Seed dataset ulasan jika tabel Ulasan masih kosong
-    cur.execute("SELECT COUNT(*) AS cnt FROM Ulasan")
-    count = cur.fetchone()["cnt"]
-    if count == 0:
-        reviews = _sample_reviews()
-        cur.executemany(
-            """
-            INSERT INTO Ulasan (id_admin, nama_pengguna, isi_ulasan, rating, tanggal_ulasan, label_aktual)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
-            [
-                (
-                    admin_id,
-                    r["nama_pengguna"],
-                    r["isi_ulasan"],
-                    r["rating"],
-                    r["tanggal_ulasan"],
-                    r["label_aktual"],
+        cur.execute("SELECT COUNT(*) AS cnt FROM Ulasan")
+        count = cur.fetchone()["cnt"]
+        if count == 0:
+            reviews = _sample_reviews()
+            if reviews:
+                cur.executemany(
+                    """INSERT INTO Ulasan
+                    (id_admin, nama_pengguna, isi_ulasan, rating, tanggal_ulasan, label_aktual)
+                    VALUES (?, ?, ?, ?, ?, ?)""",
+                    [(
+                        admin_id, r["nama_pengguna"], r["isi_ulasan"], r["rating"],
+                        r["tanggal_ulasan"], r["label_aktual"]
+                    ) for r in reviews],
                 )
-                for r in reviews
-            ],
-        )
-
-    conn.commit()
-    conn.close()
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()

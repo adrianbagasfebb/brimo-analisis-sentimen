@@ -153,11 +153,11 @@ class Ulasan:
         cur.execute(
             """
             INSERT INTO Ulasan (id_admin, nama_pengguna, isi_ulasan, rating, tanggal_ulasan, label_aktual)
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?) RETURNING id_ulasan
             """,
             (id_admin, nama_pengguna.strip() or "Pengguna Google Play", isi_ulasan.strip(), int(rating), tanggal_ulasan, label_aktual),
         )
-        new_id = cur.lastrowid
+        new_id = cur.fetchone()["id_ulasan"]
         conn.commit()
         conn.close()
         return new_id
